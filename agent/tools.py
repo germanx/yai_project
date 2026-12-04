@@ -1,16 +1,14 @@
 
 from datetime import datetime, timedelta, date
-import time
-
 import os
 from dotenv import load_dotenv
 
+from support import journal
+from agent.graceful_api import read_with_retry, refund_with_check
 
-from call_with_retry import read_with_retry
 
-PARTNER_URL = "http://127.0.0.1:8010/payment_status"
+PARTNER_URL = "http://127.0.0.1:8010"
 DAY_URL = "https://isdayoff.ru"
-
 
 load_dotenv()
 PARTNER_API_KEY = os.getenv("PARTNER_API_KEY")
@@ -37,13 +35,13 @@ MONTHS_RU = {
 
 def get_payment_status(order_id: str) -> dict | None:
   ''' 
-  Статус платежа у партнёра - возвращает словарь шлюза со статусом, 
+  Ищет статус платежа у партнёра. Возвращает словарь шлюза со статусом, 
   а после исчерпания попыток — словарь с полем error.
   '''
   params = {"order_id": order_id}
 
   response = read_with_retry(
-        f"{PARTNER_URL}", 
+        f"{PARTNER_URL}/payment_status", 
         headers=partner_headers, 
         params=params, 
     )
@@ -52,17 +50,27 @@ def get_payment_status(order_id: str) -> dict | None:
   return None
 
 
-def business_days_after(start_date, days) -> str:
+def create_refund(order_id, amount):
+    ''' Оформляет возврат по заказу '''
+    payload = {
+        "order_id": order_id,
+        "amount": amount,
+    }
+    response = refund_with_check(f"{PARTNER_URL}/refund", 
+                          headers=partner_headers, 
+                          payload=payload,
+                          request_id=f"refund-{order_id}")
+    if response:
+        return response.json()
+    return None
+
+
+def business_days_after(start_date: str, days: int) -> str:
     '''
-    Дата через N рабочих дней после start_date (не включая её).
-    Возвращает дату в формате ISO и в текстовом виде, например «14 августа 2026».
+    Возвращает дату через N рабочих дней после start_date (не включая её) в формате ISO и в текстовом виде, например «14 августа 2026».
     '''
-    if isinstance(start_date, str):
-        current_date = date.fromisoformat(start_date)
-    elif isinstance(start_date, datetime):
-        current_date = start_date.date()
-    else:
-        current_date = start_date
+    current_date = date.fromisoformat(start_date)
+    
     if days <= 0:
         raise ValueError("Количество рабочих дней должно быть положительным числом.")
     
@@ -86,21 +94,7 @@ def business_days_after(start_date, days) -> str:
         else:
             # Fallback
             added_days += 1
-
-    return f"{current_date.day} {MONTHS_RU[current_date.month]} {current_date.year}"
-
-
-# print('>>> get_payment_status')
-# run_start = time.monotonic()
-# success = 0
-# r = range(4101, 4160)
-# for order_id in r:
-#     if get_payment_status(order_id):
-#         success += 1
-# print(f"\nУспешных чтений: {success} / {len(r)}")
-# print(f"Время прогона: {time.monotonic() - run_start:.1f} с")
-
-
-print('>>> business_days_after')
-d = business_days_after('20261203', 5)
-print("Date:", d)
+    return {
+        "iso": current_date.isoformat(),
+        "text": f"{current_date.day} {MONTHS_RU[current_date.month]} {current_date.year}",
+    }

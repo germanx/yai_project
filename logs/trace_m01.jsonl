@@ -1,0 +1,15 @@
+{"ts": "2026-12-04T14:35:37", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": 4101}, "status": 429, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-04T14:35:37", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": 4101}, "status": 500, "attempt": 2, "took": 0.0}
+{"ts": "2026-12-04T14:35:38", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": 4101}, "status": 200, "attempt": 3, "took": 0.0}
+{"ts": "2026-12-04T14:35:38", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": 4102}, "status": 429, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-04T14:35:39", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": 4102}, "status": 500, "attempt": 2, "took": 0.0}
+{"ts": "2026-12-04T14:35:40", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": 4102}, "status": 200, "attempt": 3, "took": 0.0}
+{"ts": "2026-12-04T14:35:40", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20261204", "params": {}, "status": 200, "attempt": 1, "took": 0.08}
+{"ts": "2026-12-04T14:35:40", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20261207", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
+{"ts": "2026-12-04T14:35:40", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20261208", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
+{"ts": "2026-12-04T14:35:40", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20261209", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
+{"ts": "2026-12-04T14:35:40", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20261210", "params": {}, "status": 200, "attempt": 1, "took": 0.07}
+{"ts": "2026-12-04T14:35:40", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/reset", "params": {}, "status": 200, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-04T14:35:40", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": 4101, "amount": 3990, "request_id": "***"}, "status": 200, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-04T14:35:40", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": 4101, "amount": 3990, "request_id": "***"}, "status": 200, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-04T14:35:40", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": 4101, "amount": 3990}, "status": 429, "attempt": 1, "took": 0.0}
