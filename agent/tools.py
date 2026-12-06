@@ -1,11 +1,14 @@
-
-from datetime import datetime, timedelta, date
 import os
+import time
+import requests
+from datetime import timedelta, date
 from dotenv import load_dotenv
-
 from support import journal
-from agent.graceful_api import read_with_retry, refund_with_check
 
+MAX_ATTEMPTS = 3
+BASE_DELAY = 0.5
+TIMEOUT = 5
+RETRIABLE = {429, 500, 502, 503, "no_response"}
 
 PARTNER_URL = "http://127.0.0.1:8010"
 DAY_URL = "https://isdayoff.ru"
@@ -15,22 +18,82 @@ PARTNER_API_KEY = os.getenv("PARTNER_API_KEY")
 if not PARTNER_API_KEY:
     raise ValueError("Не найдена переменная PARTNER_API_KEY в файле .env")
 
-partner_headers = {
+PARTNER_HEADERS = {
     "X-Api-Key": PARTNER_API_KEY,
     "Accept": "application/json",
 }
-
-MAX_ATTEMPTS = 3
-BASE_DELAY = 0.5
-TIMEOUT = 5
-
-RETRIABLE = {429, 500, 502, 503, "no_response"}
 
 MONTHS_RU = {
     1: "января", 2: "февраля", 3: "марта", 4: "апреля",
     5: "мая", 6: "июня", 7: "июля", 8: "августа",
     9: "сентября", 10: "октября", 11: "ноября", 12: "декабря"
 }
+
+
+def read_with_retry(path: str, headers:str=None, params:dict={}) -> dict | None:
+    """GET с таймаутом, ретраями и экспоненциальной паузой."""
+    delay = BASE_DELAY
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        start = time.monotonic()
+        try:
+            response = requests.get(
+                path, 
+                headers=headers,
+                params=params, 
+                timeout=TIMEOUT,
+            )
+            status = response.status_code
+        except requests.exceptions.RequestException:
+            response = None
+            status = "no_response"  # таймаут или обрыв соединения
+
+        took = time.monotonic() - start
+        journal.log_call("GET", path, params, status, attempt, took)
+        
+        if response is not None and status == 200:
+            return response
+        if status not in RETRIABLE:
+            return None
+        if attempt < MAX_ATTEMPTS:
+            time.sleep(delay)
+            delay *= 2
+    return None
+
+
+def refund_with_check(path: str, 
+                     headers: str,
+                     payload: dict,
+                     request_id: str | None = None) -> dict | None:
+    """POST: повторяет только идемпотентный запрос — с ключом."""
+    body = dict(payload)
+    max_attempts = 1
+    if request_id is not None:
+        body["request_id"] = request_id
+        max_attempts = MAX_ATTEMPTS
+    delay = BASE_DELAY
+    for attempt in range(1, max_attempts + 1):
+        start = time.monotonic()
+        try:
+            response = requests.post(
+                path, 
+                headers=headers,
+                json=body, 
+                timeout=TIMEOUT,
+            )
+            status = response.status_code
+        except requests.exceptions.RequestException:
+            response = None
+            status = "no_response"
+        took = time.monotonic() - start
+        journal.log_call("POST", path, body, status, attempt, took)
+        if response is not None and status == 200:
+            return response.json()
+        if status not in RETRIABLE:
+            return None
+        if attempt < max_attempts:
+            time.sleep(delay)
+            delay *= 2
+    return None
 
 
 def get_payment_status(order_id: str) -> dict | None:
@@ -42,7 +105,7 @@ def get_payment_status(order_id: str) -> dict | None:
 
   response = read_with_retry(
         f"{PARTNER_URL}/payment_status", 
-        headers=partner_headers, 
+        headers=PARTNER_HEADERS, 
         params=params, 
     )
   if response:

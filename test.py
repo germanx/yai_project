@@ -29,7 +29,7 @@ journal.start_trace("m01")          # открыть logs/trace_m01.jsonl
 print('>>> get_payment_status')
 run_start = time.monotonic()
 success = 0
-r = range(4101, 4103)
+r = range(4101, 4105)
 # r = range(4101, 4160)
 for order_id in r:
     if get_payment_status(order_id):
