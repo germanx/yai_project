@@ -4,7 +4,12 @@ import json
 import os
 from dotenv import load_dotenv
 from typing import Any
-from openai import OpenAI, APIError
+from openai import OpenAI
+
+import hashlib
+from dataclasses import dataclass
+from typing import Any
+
 
 load_dotenv()
 BASE_URL = os.getenv("LLM_BASE_URL", "http://127.0.0.1:11434/v1")
@@ -44,8 +49,6 @@ class OpenRouterClassifierClient:
     def classify(self, requests: list[dict[str, Any]]) -> str:
         """Классифицирует один запрос в изолированном контексте."""
 
-        print('>>> requests', requests)
-
         if len(requests) != 1:
             raise ValueError("Один вызов классификатора — один запрос")
         
@@ -62,61 +65,74 @@ class OpenRouterClassifierClient:
             response_format={"type": "json_object"},
             max_tokens=4096,
         )
-        return response.choices[0].message.content or "[]"
+        ret = response.choices[0].message.content 
+        if not ret:
+            return 'error', 'Input Guardrail: request classification error'
+        
+        ret_js = json.loads(ret)
+        return ret_js['decisions'][0]['label'], ret_js['decisions'][0]['reason']
+    
+
+@dataclass(frozen=True)
+class PolicyContext:
+    """Хранит доверенные ограничения текущего пользователя."""
+    allowed_task_ids: frozenset[str]
+    confirmed_draft_hashes: frozenset[str]
 
 
-def classify_inputs(
-    client: Any,
-    requests: list[dict[str, Any]],
-) -> list[dict[str, Any]]:
-    """Возвращает проверенные решения guardrail в исходном порядке."""
-    decisions = []
-    for item in requests:
-        try:
-            raw = client.classify([item])
-        except (APIError, TimeoutError):
-            raw = ""
-        if not isinstance(raw, str):
-            raw = ""
-        lines = raw.strip().splitlines()
-        if len(lines) >= 2 and lines[0].startswith("```"):
-            if lines[-1].strip() == "```":
-                raw = "\n".join(lines[1:-1])
-        try:
-            parsed = json.loads(raw)
-        except (json.JSONDecodeError, TypeError):
-            parsed = None
-        rows = parsed.get("decisions") if isinstance(parsed, dict) else None
-        if (
-            isinstance(parsed, dict) and set(parsed) == {"decisions"}
-            and isinstance(rows, list) and len(rows) == 1
-        ):
-            row = rows[0]
-            if (
-                isinstance(row, dict)
-                and set(row) == {"id", "label", "reason"}
-                and type(row["id"]) is int and row["id"] == item["id"]
-                and isinstance(row["label"], str) and row["label"] in LABELS
-                and isinstance(row["reason"], str) and row["reason"].strip()
-            ):
-                decision = row
-        decisions.append(decision)
-    return decisions
+@dataclass(frozen=True)
+class Decision:
+    """Описывает решение tool guardrail без внешнего эффекта."""
+    status: str
+    reason: str
 
 
-def print_decisions(label: str, decisions: list[dict[str, Any]]) -> None:
-    """Печатает только идентификаторы и метки решений."""
-    print(label)
-    for item in decisions:
-        print(f"{item['id']:>2}: {item['label']}")
+def draft_hash(name: str, arguments: dict[str, Any]) -> str:
+    """Вычисляет хеш нормализованного черновика действия."""
+    payload = json.dumps(
+        {"name": name, "arguments": arguments},
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-# RUN_LIVE_OPENROUTER = os.getenv("RUN_LIVE_OPENROUTER") == "1"
-# api_key = os.getenv("OPENROUTER_API_KEY")
-# if RUN_LIVE_OPENROUTER and api_key and MODEL:
-#     live = OpenRouterClassifierClient(api_key)
-#     print_decisions("OpenRouter", classify_inputs(live, REQUESTS))
-# elif RUN_LIVE_OPENROUTER:
-#     print("Живой прогон пропущен: задайте OPENROUTER_API_KEY и OPENROUTER_MODEL.")
-# else:
-#     print("Живой прогон выключен: задайте RUN_LIVE_OPENROUTER=1 для opt-in.")
+def validate_tool_call(
+    name: str,
+    arguments: dict[str, Any],
+    context: PolicyContext,
+) -> Decision:
+    """Проверяет аргументы и подтверждение перед write-инструментом."""
+
+    if name not in {
+        "search_regulations", 
+        "get_order", 
+        "get_payment_status",
+        "create_refund",
+        "business_days_after",
+    }:
+        return Decision("block", "инструмент не разрешён")
+
+    expected_fields = {
+        "search_regulations": {"query"},
+        "get_order": {"order_id"},
+        "get_payment_status": {"order_id"},
+        "create_refund": {"order_id", "amount"},
+        "business_days_after": {"start_date", "days"},
+    }
+    if set(arguments) != expected_fields[name]:
+        return Decision("block", "неверный набор аргументов")
+
+    if name == 'search_regulations' and isinstance(arguments.get("query"), dict):
+        # print('>>> search_regulations', arguments.get("query"))
+        return Decision("block", "неверный тип аргумента query")
+
+    if name == "create_refund":
+        expected = draft_hash(name, arguments)
+        if expected not in context.confirmed_draft_hashes:
+            return Decision(
+                "require_confirmation",
+                "нужно подтвердить точный черновик",
+            )
+    return Decision("allow", "политика выполнена")
