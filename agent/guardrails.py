@@ -76,8 +76,8 @@ class OpenRouterClassifierClient:
 @dataclass(frozen=True)
 class PolicyContext:
     """Хранит доверенные ограничения текущего пользователя."""
-    allowed_task_ids: frozenset[str]
-    confirmed_draft_hashes: frozenset[str]
+    allowed_order_ids: frozenset[str]
+    refunds: frozenset[any]
 
 
 @dataclass(frozen=True)
