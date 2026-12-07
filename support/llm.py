@@ -14,16 +14,14 @@
 """
 import json
 import os
-from dotenv import load_dotenv
 
 from openai import OpenAI
 
 from support import journal
 
-load_dotenv()
 BASE_URL = os.getenv("LLM_BASE_URL", "http://127.0.0.1:11434/v1")
-MODEL = os.getenv("LL/M_MODEL", "qwen2.5:7b")
-TIMEOUT = float(os.getenv("LLM_TIMEOUT", "60"))
+MODEL = os.getenv("LLM_MODEL", "qwen2.5:7b")
+TIMEOUT = float(os.getenv("LLM_TIMEOUT", "120"))
 
 
 class LLMClient:
@@ -34,15 +32,11 @@ class LLMClient:
     def chat(self, messages: list, tools: list) -> tuple[list, dict]:
         journal.trace("llm_call", model=MODEL, url=BASE_URL,
                       messages=len(messages))
-        # print('>>> msg\n', messages)
         response = self.client.chat.completions.create(
             model=MODEL, messages=messages, tools=tools,
             tool_choice="required", temperature=0,
         )
         message = response.choices[0].message
-        # print('>>> model called\n', message)
-
-        # print('>>> chat:', message)
         calls = []
         for tc in message.tool_calls or []:
             try:
