@@ -1,0 +1,4 @@
+{"ts": "2026-12-08T10:32:48", "event": "guardrail_input", "step": null, "text": "allowed\nЗапрос относится к теме отмены заказов и поиску информации о датах возврата."}
+{"ts": "2026-12-08T10:32:48", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-08T10:32:52", "event": "guardrail_tool", "step": 1, "text": "not_found: заказ не найден"}
+{"ts": "2026-12-08T10:32:52", "event": "exit", "step": 1, "text": "not_found: заказ не найден"}

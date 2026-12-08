@@ -1,0 +1,15 @@
+{"ts": "2026-12-08T10:31:56", "event": "guardrail_input", "step": null, "text": "allowed\nЗапрос относится к разрешенным темам: отмена заказа и расчет даты возврата."}
+{"ts": "2026-12-08T10:31:56", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-08T10:32:01", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-08T10:32:01", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230411", "params": {}, "status": 200, "attempt": 1, "took": 0.14}
+{"ts": "2026-12-08T10:32:01", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230412", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
+{"ts": "2026-12-08T10:32:02", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230413", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
+{"ts": "2026-12-08T10:32:02", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230414", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
+{"ts": "2026-12-08T10:32:02", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230417", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
+{"ts": "2026-12-08T10:32:02", "event": "thought", "step": 1, "text": "Посчитать дату возврата после подтверждения отмены заказа."}
+{"ts": "2026-12-08T10:32:02", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-08T10:32:06", "event": "empty action", "step": 2, "text": ""}
+{"ts": "2026-12-08T10:32:06", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-08T10:32:23", "event": "empty action", "step": 3, "text": ""}
+{"ts": "2026-12-08T10:32:23", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-08T10:32:26", "event": "finish", "step": 4, "text": "Крайний срок возврата для заказа 4116 составляет 17 апреля 2023 года."}

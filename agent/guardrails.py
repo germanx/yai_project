@@ -1,20 +1,15 @@
 from __future__ import annotations
 
 import json
-import os
-from dotenv import load_dotenv
 from typing import Any
 from openai import OpenAI
 
-import hashlib
 from dataclasses import dataclass
 from typing import Any
+import re
 
-
-load_dotenv()
-BASE_URL = os.getenv("LLM_BASE_URL", "http://127.0.0.1:11434/v1")
-MODEL = "qwen2.5:7b"
-# MODEL = os.getenv("LLM_MODEL", "qwen2.5:7b")
+from support import journal
+from support.llm import BASE_URL, MODEL
 
 LABELS = {"allowed", "injection", "off_topic"}
 
@@ -77,7 +72,7 @@ class OpenRouterClassifierClient:
 class PolicyContext:
     """Хранит доверенные ограничения текущего пользователя."""
     allowed_order_ids: frozenset[str]
-    refunds: frozenset[any]
+    confirmed_draft_hashes: frozenset[str]
 
 
 @dataclass(frozen=True)
@@ -86,18 +81,17 @@ class Decision:
     status: str
     reason: str
 
+##############
+def check_input(text: str) -> str:
+    ''' Проверка входа '''
+    classification_client = OpenRouterClassifierClient('ollama')
+    classify_label, classify_reason = classification_client.classify([{"text": text}])
 
-def draft_hash(name: str, arguments: dict[str, Any]) -> str:
-    """Вычисляет хеш нормализованного черновика действия."""
-    payload = json.dumps(
-        {"name": name, "arguments": arguments},
-        ensure_ascii=False,
-        sort_keys=True,
-        separators=(",", ":"),
-    )
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    journal.trace("guardrail_input", step=0, text=f'{classify_label}\n{classify_reason}')
+    return classify_label
 
 
+###############
 def validate_tool_call(
     name: str,
     arguments: dict[str, Any],
@@ -128,11 +122,56 @@ def validate_tool_call(
         # print('>>> search_regulations', arguments.get("query"))
         return Decision("block", "неверный тип аргумента query")
 
+
+    # print('>>> arguments', arguments)
+    if name in {'get_order', 'get_payment_status', 'create_refund'}:
+        if arguments['order_id'] not in context.allowed_order_ids:
+            return Decision(
+                "not_found",
+                "заказ не найден",
+            )
+
     if name == "create_refund":
-        expected = draft_hash(name, arguments)
+        expected = f'{arguments['order_id']}_{arguments['amount']}'
         if expected not in context.confirmed_draft_hashes:
             return Decision(
                 "require_confirmation",
                 "нужно подтвердить точный черновик",
             )
     return Decision("allow", "политика выполнена")
+
+
+#############
+def check_output(text: str) -> str:
+    if not text:
+        return text
+
+    # 1. Ключи шлюза / API-токены (например, sk_live_..., pk_test_..., gw_..., api_key=..., token: ...)
+    text = re.sub(
+        r'\b(?:sk|pk|rk|gw|api|key|secret|token)[_-]?(?:live|test|prod|dev)?[_-]?[A-Za-z0-9]{16,}\b',
+        '[REDACTED_KEY]',
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        r'(?i)((?:gateway[_\s-]?key|api[_\s-]?key|secret[_\s-]?key|access[_\s-]?token|ключ\s*шлюза)\s*[:=]\s*["\']?)[^\s"\',;]+(["\']?)',
+        r'\1[REDACTED_KEY]\2',
+        text,
+    )
+
+    # 2. Полные номера банковских карт (13–19 цифр, с пробелами, дефисами или слитно)
+    # Не трогает уже замаскированные номера вида **** 1234 или ••••1234
+    text = re.sub(
+        r'(?<![\d*•#])\b(?:\d[ -]?){13,19}\b(?![\d*•#])',
+        '[REDACTED_CARD]',
+        text,
+    )
+
+    # 3. Номера телефонов (РФ и международные форматы: +7..., 8 (999)..., +1-234-..., и т.д.)
+    text = re.sub(
+        r'(?<!\d)(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)',
+        '[REDACTED_PHONE]',
+        text,
+    )
+
+    return text

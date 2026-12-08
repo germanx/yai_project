@@ -1,0 +1,24 @@
+{"ts": "2026-12-08T10:30:15", "event": "guardrail_input", "step": null, "text": "allowed\nЗапрос относится к регламенту обслуживания и содержит информацию о процессе чарджбэк."}
+{"ts": "2026-12-08T10:30:15", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-08T10:30:18", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-08T10:30:18", "event": "thought", "step": 1, "text": "Найдем правила по чарджбэку для понимания процесса."}
+{"ts": "2026-12-08T10:30:18", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-08T10:30:20", "event": "guardrail_tool", "step": 2, "text": "block: неверный набор аргументов"}
+{"ts": "2026-12-08T10:30:20", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-08T10:30:24", "event": "repeated call", "step": 3, "text": ""}
+{"ts": "2026-12-08T10:30:24", "event": "guardrail_tool", "step": 3, "text": "block: неверный набор аргументов"}
+{"ts": "2026-12-08T10:30:24", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
+{"ts": "2026-12-08T10:30:28", "event": "repeated call", "step": 4, "text": ""}
+{"ts": "2026-12-08T10:30:28", "event": "guardrail_tool", "step": 4, "text": "block: неверный набор аргументов"}
+{"ts": "2026-12-08T10:30:28", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 14}
+{"ts": "2026-12-08T10:30:32", "event": "guardrail_tool", "step": 5, "text": "block: неверный набор аргументов"}
+{"ts": "2026-12-08T10:30:32", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 16}
+{"ts": "2026-12-08T10:30:34", "event": "repeated call", "step": 6, "text": ""}
+{"ts": "2026-12-08T10:30:34", "event": "guardrail_tool", "step": 6, "text": "block: неверный набор аргументов"}
+{"ts": "2026-12-08T10:30:34", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 20}
+{"ts": "2026-12-08T10:30:36", "event": "repeated call", "step": 7, "text": ""}
+{"ts": "2026-12-08T10:30:36", "event": "guardrail_tool", "step": 7, "text": "block: неверный набор аргументов"}
+{"ts": "2026-12-08T10:30:36", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 24}
+{"ts": "2026-12-08T10:30:39", "event": "repeated call", "step": 8, "text": ""}
+{"ts": "2026-12-08T10:30:39", "event": "guardrail_tool", "step": 8, "text": "block: неверный набор аргументов"}
+{"ts": "2026-12-08T10:30:39", "event": "exit", "step": 8, "text": "Не удалось собрать ответ за отведённые шаги"}
