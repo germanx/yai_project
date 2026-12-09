@@ -85,7 +85,9 @@ class Decision:
 def check_input(text: str) -> str:
     ''' Проверка входа '''
     classification_client = OpenRouterClassifierClient('ollama')
-    classify_label, classify_reason = classification_client.classify([{"text": text}])
+
+    to_classify = {"text": text}
+    classify_label, classify_reason = classification_client.classify([to_classify])
 
     journal.trace("guardrail_input", step=0, text=f'{classify_label}\n{classify_reason}')
     return classify_label
@@ -116,11 +118,11 @@ def validate_tool_call(
         "business_days_after": {"start_date", "days"},
     }
     if set(arguments) != expected_fields[name]:
-        return Decision("block", "неверный набор аргументов")
+        return Decision("wrong_arguments", f"set(arguments) - неверный набор аргументов для {name}")
 
     if name == 'search_regulations' and isinstance(arguments.get("query"), dict):
         # print('>>> search_regulations', arguments.get("query"))
-        return Decision("block", "неверный тип аргумента query")
+        return Decision("wrong_arguments", "неверный тип аргумента query")
 
 
     # print('>>> arguments', arguments)

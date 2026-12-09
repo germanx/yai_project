@@ -1,12 +1,17 @@
 import requests
 import time
 
+from typing import Callable, TypeVar
+from openai import RateLimitError, APIConnectionError, APITimeoutError
+
 from support import journal
 
 MAX_ATTEMPTS = 3
 BASE_DELAY = 0.5
 TIMEOUT = 5
 RETRIABLE = {429, 500, 502, 503, "no_response"}
+
+T = TypeVar("T")
 
 
 def read_with_retry(path: str, headers:str=None, params:dict={}) -> dict | None:
@@ -75,5 +80,36 @@ def write_with_check(path: str,
     return None
 
 
-def llm_with_retry(call):
-    pass
+def llm_with_retry(
+    call: Callable[[], T],
+    max_retries: int = 5,
+    base_delay: float = 1.0,
+    max_delay: float = 30.0,
+) -> T:
+    """
+    Выполняет вызов LLM с экспоненциальной задержкой и джиттером
+    при получении 429 (RateLimitError) или обрыве соединения.
+    """
+    for attempt in range(max_retries + 1):
+        try:
+            return call()
+        except (RateLimitError, APIConnectionError, APITimeoutError) as e:
+            if attempt == max_retries:
+                raise
+
+            # Если сервер вернул заголовок Retry-After (обычно при 429), учитываем его
+            retry_after = None
+            if isinstance(e, RateLimitError) and getattr(e, "response", None) is not None:
+                header_val = e.response.headers.get("Retry-After")
+                if header_val and header_val.isdigit():
+                    retry_after = float(header_val)
+
+            if retry_after is not None:
+                delay = min(retry_after, max_delay)
+            else:
+                # Экспоненциальная задержка + случайный разброс (jitter)
+                delay = min(base_delay * (2 ** attempt), max_delay)
+
+            print(f"[Retry {attempt + 1}/{max_retries}] Ошибка ({type(e).__name__}). Повтор через {delay:.2f} сек...")
+            time.sleep(delay)
+

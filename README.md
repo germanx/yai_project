@@ -11,7 +11,8 @@
 В то же время, требуется высокий уровень контроля, включая разработку по определенному шаблону, требования по безопасности, отказоустойчивости и пр.
 Скорость сборки и число строк кода - не принципиальны.
 
-Схема слоёв:
+#Схема слоёв:
+/agent - реализация агента
 agent.py - основной цикл агента
 guardrails.py - input guardrail, tool guardrail, output guardrail
 guardrails.py - обёртки повышения отказоустойчивости для обращения к внешним сервисам
@@ -22,10 +23,18 @@ reliability.py - инструменты агента: get_payment_status, create
 
 ### python install 
 python3 -m venv .venv
+source .venv/bin/activate
 python3 -m pip install --upgrade pip  
 pip install -r .\requirements.txt
 
+## ollama
+ollama run qwen2.5:7b
+
 ### model test
+
+## run all requests
+$env:LLM_MODEL="qwen2.5:3b"
+py -m evals.run_eval
 
 Команды по порядку: зависимости, модель, шлюз, одно обращение, оценка.
 

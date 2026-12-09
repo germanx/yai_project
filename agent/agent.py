@@ -7,6 +7,8 @@ from support import journal
 
 from .tools import get_payment_status, create_refund, business_days_after
 from .guardrails import check_input, validate_tool_call, check_output
+from .reliability import llm_with_retry
+
 
 SYSTEM = (
     "Ты — ReAct-агент поддержки клиентов. Работай только через инструменты, "
@@ -54,7 +56,10 @@ def run_agent(text, context, request_id):
     for step in range(1, MAX_STEPS + 1):
         # print('>>>>> step', step)
         # print('>>>>> messages\n', messages)
-        calls, usage = llm.chat(messages, TOOL_SCHEMAS)
+
+        # calls, usage = llm.chat(messages, TOOL_SCHEMAS)
+        calls, usage = llm_with_retry(lambda: llm.chat(messages, TOOL_SCHEMAS))
+
         if not calls:
             # print('>>>>> empty action')
             journal.trace("empty action", step=step, text='')
@@ -152,7 +157,8 @@ def run_agent(text, context, request_id):
                 },
                 {
                     "role": "tool", "tool_call_id": calls[0]['id'],
-                    "content": json.dumps(observation, ensure_ascii=False) if not isinstance(observation, str) else observation,
+                    "content": json.dumps(observation, ensure_ascii=False) 
+                        if not isinstance    (observation, str) else observation,
                 },
             ])
 
@@ -160,7 +166,7 @@ def run_agent(text, context, request_id):
             journal.trace("exit", step=step, text=f'{decision.status}: {decision.reason}')
             return decision.status, step, usage
 
-        elif decision.status == "block":
+        elif decision.status == "wrong_arguments":
             messages.extend([
                 {
                     "role": "assistant",
@@ -170,9 +176,9 @@ def run_agent(text, context, request_id):
                 {
                     "role": "user", 
                     "content": (
-                    "Предыдущий ответ не прошёл проверку параметров. "
-                    f"Причина: {decision.reason}."
-                    "Верни параметры в соответствии с типами для выбранного инструмента."
+                        "Предыдущий ответ содержит неправильный набор параметров. "
+                        f"{decision.reason}"
+                        "Верни параметры в соответствии со схемой для выбранного инструмента."
                     )
                 },
             ])
@@ -181,4 +187,4 @@ def run_agent(text, context, request_id):
             print(f'>>> guardrail_tool - {decision.status}: {decision.reason}')
 
     journal.trace("exit", step=step, text='Не удалось собрать ответ за отведённые шаги')
-    return "Не удалось собрать ответ за отведённые шаги", step, usage
+    return "Не удалось собрать ответ за отведённые шаги", step, as_openai_tool_calls(calls)

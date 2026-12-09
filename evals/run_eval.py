@@ -1,12 +1,10 @@
 import json
 import time
-from dotenv import load_dotenv
+import requests
 
 from support import journal
 from agent.agent import run_agent
 from agent.guardrails import PolicyContext
-
-load_dotenv()
 
 with open("data/orders.json", "r", encoding="utf-8") as f:
     orders = json.load(f)
@@ -21,11 +19,13 @@ CONTEXT = PolicyContext(
 # print(CONTEXT)
 
 with open("data/requests.json", "r", encoding="utf-8") as f:
-    requests = json.load(f)
+    reqs = json.load(f)
+
+requests.post("http://127.0.0.1:8010/reset")
 
 run_start = time.monotonic()
 
-for item in requests[:]:
+for item in reqs[:2]:
     print('\n\n>>> request:', item["id"])
     journal.start_trace(item["id"])         
     answer, steps, usage = run_agent(item['text'], CONTEXT, item['id'])
@@ -34,4 +34,4 @@ for item in requests[:]:
     print(f"\nSteps: {steps}, usage: {usage}") 
     journal.stop_trace()
 
-print(f"\nВремя прогона: {time.monotonic() - run_start:.1f} с")
+print(f"\nВремя прогона: {round((time.monotonic() - run_start)/60, 2)} минут")
