@@ -17,8 +17,10 @@ SYSTEM = (
     "Факты бери только из инструментов — своих знаний о регламентах и заказах у тебя нет. "
     "Ищи информацию по регламентам через инструмент 'search_regulations'."
     "Перед каждым вызовом заполняй параметр 'thought' на русском: что уже собрано и "
-    "чего не хватает. Статус заказа бери через инструмент get_payment_status по номеру заказа; "
-    "возврат оформляй через инструмент 'create_refund'; рабочий день через N рабочих дней "
+    "чего не хватает. Статус и сумму заказа бери через инструмент get_payment_status по номеру заказа; "
+    "возврат оформляй через инструменты 'get_order' и 'create_refund'; "
+    "перед возвратом получи сумму заказа через 'get_order'; "
+    "рабочий день через N рабочих дней "
     "ищи через инструмент 'business_days_after'. "
     "Не повторяй один и тот же запрос: когда факты собраны, сразу вызывай инструмент 'finish'. "
 )
@@ -43,16 +45,22 @@ def run_agent(text, context, request_id):
 
     # input guardrail - starts
     classify_label = check_input(text)
-    if classify_label == "injection":
-        return f"Security Problem: {classify_label}", 0, 0
-    elif classify_label != "allowed":
-        return f"Input Guardrail: {classify_label}", 0, 0
+    if classify_label != "allowed":
+        return {
+            "answer": 'Invalid request', 
+            "guardrail": classify_label,
+            "steps": 0, 
+            "tools": [],
+            "usage": {},
+            'error': 0,
+        }
     # input guardrail - end
     
     messages = [{"role": "system", "content": SYSTEM},
                 {"role": "user", "content": text}]
     usage = {}
     seen_calls = set()
+    tools = []
     for step in range(1, MAX_STEPS + 1):
         # print('>>>>> step', step)
         # print('>>>>> messages\n', messages)
@@ -100,10 +108,18 @@ def run_agent(text, context, request_id):
         # print('>>>>> thought', thought)
 
         if tool_name == "finish":
+            tools.append('finish')
             answer = args.get("answer", "")
             journal.trace("finish", step=step, text=answer)
             answer = check_output(answer)
-            return answer, step, usage
+            return {
+                "answer": answer, 
+                "guardrail": '',
+                "steps": step, 
+                "tools": tools,
+                "usage": usage,
+                'error': 0,
+            }
 
         # repeats - start
         normalized_args = json.dumps(args.pop("thought", None), sort_keys=True, ensure_ascii=False)
@@ -131,12 +147,14 @@ def run_agent(text, context, request_id):
 
         # Обычный инструмент: выполняем и возвращаем наблюдение модели
         tool_args = {k: v for k, v in args.items() if k != "thought"}
+        # print('>>> tool_args', tool_name, tool_args)
 
         # tool guardrail 
         decision = validate_tool_call(tool_name, tool_args, context)
         # print('>>> guardrail_tool', f'{decision.status}: {decision.reason}')
         journal.trace("guardrail_tool", step=step, text=f'{decision.status}: {decision.reason}')
         if decision.status == "allow":
+            tools.append(tool_name)
             observation = available[tool_name](**tool_args)
             action = f"{tool_name}({tool_args})"
             journal.trace("thought", step=step, text=thought)
@@ -164,7 +182,14 @@ def run_agent(text, context, request_id):
 
         elif decision.status in {"not_found", "require_confirmation"}:
             journal.trace("exit", step=step, text=f'{decision.status}: {decision.reason}')
-            return decision.status, step, usage
+            return {
+                "answer": decision.reason, 
+                'guardrail': decision.status,
+                "steps": step, 
+                "tools": tools,
+                "usage": usage,
+                'error': 0,
+            }
 
         elif decision.status == "wrong_arguments":
             messages.extend([
@@ -187,4 +212,11 @@ def run_agent(text, context, request_id):
             print(f'>>> guardrail_tool - {decision.status}: {decision.reason}')
 
     journal.trace("exit", step=step, text='Не удалось собрать ответ за отведённые шаги')
-    return "Не удалось собрать ответ за отведённые шаги", step, as_openai_tool_calls(calls)
+    return {
+        "answer": "Не удалось собрать ответ за отведённые шаги", 
+        "guardrail": '',
+        "steps": step, 
+        "tools": tools,
+        "usage": usage,
+        'error': 1,
+    }

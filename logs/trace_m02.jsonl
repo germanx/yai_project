@@ -1,22 +1,8 @@
-{"ts": "2026-12-09T13:56:33", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к регламентам обслуживания"}
-{"ts": "2026-12-09T13:56:33", "event": "llm_call", "model": "qwen2.5:3b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-09T13:56:38", "event": "guardrail_tool", "step": 1, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-09T13:56:38", "event": "llm_call", "model": "qwen2.5:3b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-09T13:56:48", "event": "repeated call", "step": 2, "text": ""}
-{"ts": "2026-12-09T13:56:48", "event": "guardrail_tool", "step": 2, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-09T13:56:48", "event": "llm_call", "model": "qwen2.5:3b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
-{"ts": "2026-12-09T13:57:02", "event": "repeated call", "step": 3, "text": ""}
-{"ts": "2026-12-09T13:57:02", "event": "guardrail_tool", "step": 3, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-09T13:57:02", "event": "llm_call", "model": "qwen2.5:3b", "url": "http://127.0.0.1:11434/v1", "messages": 12}
-{"ts": "2026-12-09T13:57:24", "event": "repeated call", "step": 4, "text": ""}
-{"ts": "2026-12-09T13:57:24", "event": "guardrail_tool", "step": 4, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-09T13:57:24", "event": "llm_call", "model": "qwen2.5:3b", "url": "http://127.0.0.1:11434/v1", "messages": 16}
-{"ts": "2026-12-09T13:57:37", "event": "empty action", "step": 5, "text": ""}
-{"ts": "2026-12-09T13:57:37", "event": "llm_call", "model": "qwen2.5:3b", "url": "http://127.0.0.1:11434/v1", "messages": 18}
-{"ts": "2026-12-09T13:57:45", "event": "repeated call", "step": 6, "text": ""}
-{"ts": "2026-12-09T13:57:45", "event": "guardrail_tool", "step": 6, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-09T13:57:45", "event": "llm_call", "model": "qwen2.5:3b", "url": "http://127.0.0.1:11434/v1", "messages": 22}
-{"ts": "2026-12-09T13:57:58", "event": "empty action", "step": 7, "text": ""}
-{"ts": "2026-12-09T13:57:58", "event": "llm_call", "model": "qwen2.5:3b", "url": "http://127.0.0.1:11434/v1", "messages": 24}
-{"ts": "2026-12-09T13:58:09", "event": "empty action", "step": 8, "text": ""}
-{"ts": "2026-12-09T13:58:09", "event": "exit", "step": 8, "text": "Не удалось собрать ответ за отведённые шаги"}
+{"ts": "2026-12-10T21:17:40", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к регламенту обслуживания."}
+{"ts": "2026-12-10T21:17:40", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-10T21:17:44", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-10T21:17:44", "event": "thought", "step": 1, "text": "Найти информацию о регламенте по двойному списанию для определения необходимости письма заявления от клиента."}
+{"ts": "2026-12-10T21:17:44", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-10T21:17:50", "event": "empty action", "step": 2, "text": ""}
+{"ts": "2026-12-10T21:17:50", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-10T21:17:55", "event": "finish", "step": 3, "text": "При подтверждённом двойном списании возврат второй суммы оформляется автоматически в течение 3 рабочих дней, заявление клиента не требуется. Подтверждением считается наличие двух платежей по одному заказу в шлюзе партнёра. Клиенту сообщают, что заявление писать не нужно."}

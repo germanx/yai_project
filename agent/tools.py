@@ -49,11 +49,12 @@ def create_refund(order_id, amount):
         "amount": amount,
     }
     response = write_with_check(f"{PARTNER_URL}/refund", 
-                          headers=partner_headers, 
+                          headers=PARTNER_HEADERS, 
                           payload=payload,
                           request_id=f"refund-{order_id}")
     if response:
-        return response.json()
+        # print('>>> create_refund', response)
+        return response
     return None
 
 

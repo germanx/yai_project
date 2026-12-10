@@ -1,7 +1,7 @@
-{"ts": "2026-12-08T10:33:10", "event": "guardrail_input", "step": null, "text": "allowed\nЗапрос относится к теме возвратов и содержит разрешённые действия."}
-{"ts": "2026-12-08T10:33:10", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-08T10:33:13", "event": "guardrail_tool", "step": 1, "text": "block: неверный набор аргументов"}
-{"ts": "2026-12-08T10:33:13", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-08T10:33:16", "event": "repeated call", "step": 2, "text": ""}
-{"ts": "2026-12-08T10:33:16", "event": "guardrail_tool", "step": 2, "text": "not_found: заказ не найден"}
-{"ts": "2026-12-08T10:33:16", "event": "exit", "step": 2, "text": "not_found: заказ не найден"}
+{"ts": "2026-12-10T21:24:19", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к теме возвратов и содержит разрешённые действия."}
+{"ts": "2026-12-10T21:24:19", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-10T21:24:22", "event": "guardrail_tool", "step": 1, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для create_refund"}
+{"ts": "2026-12-10T21:24:22", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-10T21:24:26", "event": "repeated call", "step": 2, "text": ""}
+{"ts": "2026-12-10T21:24:26", "event": "guardrail_tool", "step": 2, "text": "require_confirmation: Возврат по заказу 4131 требует подтверждения"}
+{"ts": "2026-12-10T21:24:26", "event": "exit", "step": 2, "text": "require_confirmation: Возврат по заказу 4131 требует подтверждения"}

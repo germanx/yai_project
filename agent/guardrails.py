@@ -124,21 +124,19 @@ def validate_tool_call(
         # print('>>> search_regulations', arguments.get("query"))
         return Decision("wrong_arguments", "неверный тип аргумента query")
 
-
-    # print('>>> arguments', arguments)
     if name in {'get_order', 'get_payment_status', 'create_refund'}:
-        if arguments['order_id'] not in context.allowed_order_ids:
+        if int(arguments['order_id']) not in context.allowed_order_ids:
             return Decision(
                 "not_found",
-                "заказ не найден",
+                f"Заказ {arguments['order_id']} не найден",
             )
-
     if name == "create_refund":
-        expected = f'{arguments['order_id']}_{arguments['amount']}'
+        expected = f"{int(arguments['order_id'])}_{int(arguments['amount'])}"
         if expected not in context.confirmed_draft_hashes:
+            # print('>>>', expected, context.confirmed_draft_hashes)
             return Decision(
                 "require_confirmation",
-                "нужно подтвердить точный черновик",
+                f"Возврат по заказу {arguments['order_id']} требует подтверждения",
             )
     return Decision("allow", "политика выполнена")
 

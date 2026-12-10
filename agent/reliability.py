@@ -46,7 +46,7 @@ def read_with_retry(path: str, headers:str=None, params:dict={}) -> dict | None:
 
 def write_with_check(path: str, 
                      headers: str,
-                     payload: dict,
+                     payload: dict = {},
                      request_id: str | None = None) -> dict | None:
     """POST: повторяет только идемпотентный запрос — с ключом."""
     body = dict(payload)
