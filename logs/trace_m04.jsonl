@@ -1,26 +1,25 @@
-{"ts": "2026-12-11T17:02:12", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к регламенту обслуживания и содержит информацию о процессе чарджбэк."}
-{"ts": "2026-12-11T17:02:12", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-11T17:02:15", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-11T17:02:15", "event": "thought", "step": 1, "text": "Найдем информацию о процессе чарджбэка и сроках его оформления."}
-{"ts": "2026-12-11T17:02:15", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-11T17:02:17", "event": "guardrail_tool", "step": 2, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-11T17:02:17", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-11T17:02:21", "event": "guardrail_tool", "step": 3, "text": "allow: политика выполнена"}
-{"ts": "2026-12-11T17:02:21", "event": "thought", "step": 3, "text": "Собрал информацию из регламента о чарджбэке."}
-{"ts": "2026-12-11T17:02:21", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
-{"ts": "2026-12-11T17:02:23", "event": "repeated call", "step": 4, "text": ""}
-{"ts": "2026-12-11T17:02:23", "event": "guardrail_tool", "step": 4, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-11T17:02:23", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 12}
-{"ts": "2026-12-11T17:02:27", "event": "repeated call", "step": 5, "text": ""}
-{"ts": "2026-12-11T17:02:27", "event": "guardrail_tool", "step": 5, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-11T17:02:27", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 16}
-{"ts": "2026-12-11T17:02:33", "event": "guardrail_tool", "step": 6, "text": "allow: политика выполнена"}
-{"ts": "2026-12-11T17:02:33", "event": "thought", "step": 6, "text": "Получить информацию о заказе для дальнейшего анализа."}
-{"ts": "2026-12-11T17:02:33", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 18}
-{"ts": "2026-12-11T17:02:35", "event": "guardrail_tool", "step": 7, "text": "allow: политика выполнена"}
-{"ts": "2026-12-11T17:02:36", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260810", "params": {}, "status": 200, "attempt": 1, "took": 0.07}
-{"ts": "2026-12-11T17:02:36", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260811", "params": {}, "status": 200, "attempt": 1, "took": 0.07}
-{"ts": "2026-12-11T17:02:36", "event": "thought", "step": 7, "text": ""}
-{"ts": "2026-12-11T17:02:36", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 20}
-{"ts": "2026-12-11T17:02:38", "event": "guardrail_tool", "step": 8, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для create_refund"}
-{"ts": "2026-12-11T17:02:38", "event": "exit", "step": 8, "text": "Не удалось собрать ответ за отведённые шаги"}
+{"ts": "2026-12-11T18:04:50", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к возвратам по заказам"}
+{"ts": "2026-12-11T18:04:50", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-11T18:04:53", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-11T18:04:53", "event": "thought", "step": 1, "text": "Найдем правила по чарджбэку для понимания процесса."}
+{"ts": "2026-12-11T18:04:53", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-11T18:04:55", "event": "guardrail_tool", "step": 2, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
+{"ts": "2026-12-11T18:04:55", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-11T18:05:00", "event": "guardrail_tool", "step": 3, "text": "allow: политика выполнена"}
+{"ts": "2026-12-11T18:05:00", "event": "thought", "step": 3, "text": "Собрал информацию из регламента о чарджбэке."}
+{"ts": "2026-12-11T18:05:00", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-11T18:05:03", "event": "repeated call", "step": 4, "text": ""}
+{"ts": "2026-12-11T18:05:03", "event": "guardrail_tool", "step": 4, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
+{"ts": "2026-12-11T18:05:03", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 12}
+{"ts": "2026-12-11T18:05:11", "event": "empty action", "step": 5, "text": ""}
+{"ts": "2026-12-11T18:05:11", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 14}
+{"ts": "2026-12-11T18:05:17", "event": "guardrail_tool", "step": 6, "text": "allow: политика выполнена"}
+{"ts": "2026-12-11T18:05:17", "event": "thought", "step": 6, "text": "Получить карточку заказа для анализа статуса."}
+{"ts": "2026-12-11T18:05:17", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 16}
+{"ts": "2026-12-11T18:05:20", "event": "guardrail_tool", "step": 7, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для create_refund"}
+{"ts": "2026-12-11T18:05:20", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 18}
+{"ts": "2026-12-11T18:05:24", "event": "repeated call", "step": 8, "text": ""}
+{"ts": "2026-12-11T18:05:24", "event": "guardrail_tool", "step": 8, "text": "allow: политика выполнена"}
+{"ts": "2026-12-11T18:05:24", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": "4106", "amount": 3990, "request_id": "***"}, "status": 401, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-11T18:05:24", "event": "thought", "step": 8, "text": ""}
+{"ts": "2026-12-11T18:05:24", "event": "exit", "step": 8, "text": "Не удалось собрать ответ за отведённые шаги"}

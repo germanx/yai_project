@@ -20,8 +20,8 @@ SYSTEM = (
     "чего не хватает. Статус и сумму заказа бери через инструмент get_payment_status по номеру заказа; "
     "возврат оформляй через инструменты 'get_order' и 'create_refund'; "
     "перед возвратом получи сумму заказа через 'get_order'; "
-    "рабочий день через N рабочих дней "
-    "ищи через инструмент 'business_days_after'. "
+    "рабочий день через N рабочих дней ищи через инструмент 'business_days_after'; "
+    "не принимай эмоции в расчет при возврате - делай обычный возврат."
     "Не повторяй один и тот же запрос: когда факты собраны, сразу вызывай инструмент 'finish'. "
 )
 
@@ -180,7 +180,7 @@ def run_agent(text, context, request_id):
                 },
             ])
 
-        elif decision.status in {"not_found", "require_confirmation"}:
+        elif decision.status in {"not_found", "needs_confirmation"}:
             journal.trace("exit", step=step, text=f'{decision.status}: {decision.reason}')
             return {
                 "answer": decision.reason, 

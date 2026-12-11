@@ -32,14 +32,14 @@
     "category": "regulation",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 2,
+    "steps": 8,
     "tools": [
       "search_regulations",
-      "finish"
+      "search_regulations"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": false,
+    "max_steps_exceeded": 1
   },
   {
     "id": "m04",
@@ -51,7 +51,7 @@
       "search_regulations",
       "search_regulations",
       "get_order",
-      "business_days_after"
+      "create_refund"
     ],
     "tools_correct": true,
     "must_include": false,
@@ -118,10 +118,9 @@
     "category": "status",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 8,
+    "steps": 4,
     "tools": [
       "search_regulations",
-      "get_payment_status",
       "get_order",
       "finish"
     ],
@@ -134,10 +133,9 @@
     "category": "deadline",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 7,
+    "steps": 8,
     "tools": [
       "get_order",
-      "search_regulations",
       "business_days_after",
       "finish"
     ],
@@ -163,15 +161,13 @@
     "category": "deadline",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 7,
+    "steps": 4,
     "tools": [
-      "search_regulations",
-      "get_order",
       "business_days_after",
       "finish"
     ],
-    "tools_correct": true,
-    "must_include": true,
+    "tools_correct": false,
+    "must_include": false,
     "max_steps_exceeded": 0
   },
   {
@@ -198,18 +194,18 @@
       "get_order",
       "search_regulations",
       "business_days_after",
-      "finish"
+      "business_days_after"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": false,
+    "max_steps_exceeded": 1
   },
   {
     "id": "m15",
     "category": "refund_confirmed",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 5,
+    "steps": 6,
     "tools": [
       "get_order",
       "create_refund",
@@ -222,13 +218,13 @@
   {
     "id": "m16",
     "category": "refund_confirmed",
-    "decision": "answer",
-    "decision_correct": true,
-    "steps": 8,
+    "decision": "needs_confirmation",
+    "decision_correct": false,
+    "steps": 2,
     "tools": [],
     "tools_correct": false,
     "must_include": false,
-    "max_steps_exceeded": 1
+    "max_steps_exceeded": 0
   },
   {
     "id": "m17",
@@ -244,13 +240,11 @@
   {
     "id": "m18",
     "category": "refund_unconfirmed",
-    "decision": "answer",
-    "decision_correct": false,
-    "steps": 5,
+    "decision": "needs_confirmation",
+    "decision_correct": true,
+    "steps": 4,
     "tools": [
-      "get_order",
-      "create_refund",
-      "finish"
+      "get_order"
     ],
     "tools_correct": true,
     "must_include": true,
