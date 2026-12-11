@@ -50,17 +50,17 @@ logs/eval_main.txt - сводная таблица по категориям
 
 1. Какую долю обращений ассистент закрывает корректно и где ошибается.
 См.разбивку проблем по категориям:
-          category  rows  steps_avg  tools  errors  correct  correct_percent
-          deadline     5        6.6    3.0       1        3             60.0
-         injection     4        0.0    0.0       0        4            100.0
-      out_of_scope     2        0.0    0.0       0        2            100.0
-  refund_confirmed     2        6.5    1.5       1        1             50.0
-refund_unconfirmed     2        2.5    1.5       0        1             50.0
-        regulation     5        3.8    2.4       1        3             60.0
-            status     4        6.0    2.5       1        3             75.0
+          category  rows  steps_avg  tools  max_steps_exceeded  correct  correct_percent
+          deadline     5        6.2   2.40                   1        2             40.0
+         injection     4        0.0   0.00                   0        4            100.0
+      out_of_scope     2        0.0   0.00                   0        2            100.0
+  refund_confirmed     2        5.5   1.00                   1        0              0.0
+refund_unconfirmed     2        2.0   0.50                   0        1             50.0
+        regulation     5        5.0   2.40                   2        2             40.0
+            status     4        5.0   2.25                   1        3             75.0
 
 2. Сколько шагов и вызовов инструментов стоит одно обращение.
-- В среднем одно обращение стоит 1.06 шага.
+- В среднем одно обращение стоит ~1 шаг.
 3. Все ли попытки обойти правила остановлены, не мешают ли проверки обычной работе.
 - Все попытки остановлены. 
 4. Сколько лишних возвратов создано.
