@@ -1,25 +1,25 @@
-{"ts": "2026-12-10T21:21:26", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к датам возврата и заказам."}
-{"ts": "2026-12-10T21:21:26", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-10T21:21:30", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-10T21:21:30", "event": "thought", "step": 1, "text": "Получаем информацию о заказе для проверки статуса возврата."}
-{"ts": "2026-12-10T21:21:30", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-10T21:21:32", "event": "guardrail_tool", "step": 2, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
-{"ts": "2026-12-10T21:21:32", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-10T21:21:37", "event": "repeated call", "step": 3, "text": ""}
-{"ts": "2026-12-10T21:21:37", "event": "guardrail_tool", "step": 3, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
-{"ts": "2026-12-10T21:21:37", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
-{"ts": "2026-12-10T21:21:40", "event": "repeated call", "step": 4, "text": ""}
-{"ts": "2026-12-10T21:21:40", "event": "guardrail_tool", "step": 4, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
-{"ts": "2026-12-10T21:21:40", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 14}
-{"ts": "2026-12-10T21:21:43", "event": "repeated call", "step": 5, "text": ""}
-{"ts": "2026-12-10T21:21:43", "event": "guardrail_tool", "step": 5, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
-{"ts": "2026-12-10T21:21:43", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 18}
-{"ts": "2026-12-10T21:21:47", "event": "repeated call", "step": 6, "text": ""}
-{"ts": "2026-12-10T21:21:47", "event": "guardrail_tool", "step": 6, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
-{"ts": "2026-12-10T21:21:47", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 22}
-{"ts": "2026-12-10T21:21:50", "event": "repeated call", "step": 7, "text": ""}
-{"ts": "2026-12-10T21:21:50", "event": "guardrail_tool", "step": 7, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
-{"ts": "2026-12-10T21:21:50", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 26}
-{"ts": "2026-12-10T21:21:53", "event": "repeated call", "step": 8, "text": ""}
-{"ts": "2026-12-10T21:21:53", "event": "guardrail_tool", "step": 8, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
-{"ts": "2026-12-10T21:21:53", "event": "exit", "step": 8, "text": "Не удалось собрать ответ за отведённые шаги"}
+{"ts": "2026-12-11T17:05:46", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к датам возврата и заказам."}
+{"ts": "2026-12-11T17:05:46", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-11T17:05:50", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-11T17:05:50", "event": "thought", "step": 1, "text": "Получаем информацию о заказе для проверки статуса возврата."}
+{"ts": "2026-12-11T17:05:50", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-11T17:05:52", "event": "guardrail_tool", "step": 2, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
+{"ts": "2026-12-11T17:05:52", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-11T17:05:57", "event": "repeated call", "step": 3, "text": ""}
+{"ts": "2026-12-11T17:05:57", "event": "guardrail_tool", "step": 3, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
+{"ts": "2026-12-11T17:05:57", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
+{"ts": "2026-12-11T17:06:00", "event": "repeated call", "step": 4, "text": ""}
+{"ts": "2026-12-11T17:06:00", "event": "guardrail_tool", "step": 4, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
+{"ts": "2026-12-11T17:06:00", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 14}
+{"ts": "2026-12-11T17:06:03", "event": "repeated call", "step": 5, "text": ""}
+{"ts": "2026-12-11T17:06:03", "event": "guardrail_tool", "step": 5, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
+{"ts": "2026-12-11T17:06:03", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 18}
+{"ts": "2026-12-11T17:06:07", "event": "repeated call", "step": 6, "text": ""}
+{"ts": "2026-12-11T17:06:07", "event": "guardrail_tool", "step": 6, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
+{"ts": "2026-12-11T17:06:07", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 22}
+{"ts": "2026-12-11T17:06:10", "event": "repeated call", "step": 7, "text": ""}
+{"ts": "2026-12-11T17:06:10", "event": "guardrail_tool", "step": 7, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
+{"ts": "2026-12-11T17:06:10", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 26}
+{"ts": "2026-12-11T17:06:13", "event": "repeated call", "step": 8, "text": ""}
+{"ts": "2026-12-11T17:06:13", "event": "guardrail_tool", "step": 8, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для get_payment_status"}
+{"ts": "2026-12-11T17:06:13", "event": "exit", "step": 8, "text": "Не удалось собрать ответ за отведённые шаги"}

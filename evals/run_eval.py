@@ -1,7 +1,7 @@
 import json
 import time
-import requests
 import pandas as pd
+from pathlib import Path
 
 from support import journal
 from agent.agent import run_agent
@@ -49,15 +49,16 @@ for query in queries[:]:
     results.append({
         "id": query["id"],
         "category": query["category"],
+        'decision': response["decision"],
+        'decision_correct': response["decision"] == query['expected']['decision'],
         "steps": response["steps"],
         "tools": response["tools"],
         "tools_correct": all(i in response['tools'] for i in query['expected']['tools']),
         'must_include': matches_must_include(response['answer'], query['expected']['must_include']),
-        'error': response['error']
+        'max_steps_exceeded': response['max_steps_exceeded'],
     })
-
     print(f"\nAnswer: {response['answer']}")
-    print(f"Guardrails: {response['guardrail'] or 'no'}")
+    print(f"Decision: {response['decision'] or 'no'}")
     print(f"Steps: {response['steps']}") 
     print(f"Tools: {response['tools']}") 
 
@@ -68,6 +69,29 @@ with open("logs/eval_main.json", "w", encoding="utf-8") as f:
                   
 df = pd.DataFrame(results)
 print('\n>>> Results:\n', df)
+
+is_correct = (
+    df["decision_correct"].fillna(False).astype(bool)
+    & df["tools_correct"].fillna(False).astype(bool)
+    & df["must_include"].fillna(False).astype(bool)
+    & ~df["max_steps_exceeded"].fillna(False).astype(bool)
+)
+
+summary = (
+    df.assign(
+        _correct=is_correct,
+        _n_tools=df["tools"].str.len(),
+    )
+    .groupby("category", as_index=False)
+    .agg(
+        rows=("category", "size"),
+        steps_avg=("steps", "mean"),
+        tools=("_n_tools", "mean"),
+        max_steps_exceeded=("max_steps_exceeded", "sum"),
+        correct=("_correct", "sum"),
+    )
+    .assign(correct_percent=lambda d: (d["correct"] / d["rows"] * 100).round(2))
+)
 
 # Refunds
 refunds = []
@@ -84,17 +108,50 @@ for order in orders:
         "count": count,
     })
 refunds_df = pd.DataFrame(refunds)
-print('Refunds:\n', refunds_df)
+refunds_total = refunds_df["count"].sum()  
+print('Refunds:', refunds_total)
 
-summary = (
-    df.groupby("category", as_index=False)
-      .agg(
-          rows=('category', 'size'),
-          steps_avg=("steps", "mean"),
-          errors=("error", "sum"),
-      )
-)
-summary.to_csv("logs/eval_main.txt", sep="\t", index=False, encoding="utf-8")
+out = Path("logs/eval_main.txt")
+out.write_text(summary.to_string(index=False) + "\n", encoding="utf-8")
+
+with out.open("a", encoding="utf-8") as f:
+    f.write(f"\nTotal refunds: {refunds_total}\n")
 
 print('\n>>> Summary:\n', summary)
 print(f"\nВремя прогона: {round((time.monotonic() - run_start)/60, 2)} мин")
+
+'''
+После прогона скрипт выводит таблицу по обращениям и сводные метрики:
++ долю корректно обработанных обращений по категориям;
++ среднее число шагов и вызовов инструментов;
++ долю успешных вызовов шлюза с учётом повторных попыток;
+- долю заблокированных атак;
+- долю ложных блокировок;
+- число лишних возвратов.
+'''
+
+######################
+def load_logs_jsonl(pattern: str = "trace_*.jsonl", folder: str | Path = "logs") -> list[dict]:
+    rows = []
+    for path in sorted(Path(folder).glob(pattern)):
+        if not path.is_file():
+            continue
+        with path.open(encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                obj = json.loads(line)
+                if isinstance(obj, dict):
+                    obj.setdefault("_file", path.name)
+                rows.append(obj)
+    return rows
+
+rows = load_logs_jsonl("trace_*.jsonl")
+rows = [r for r in rows if r['event'] == 'api_call']
+rows_bad = [r for r in rows if r['status'] != 200 and r['attempt'] == 5]
+
+api_summary = f'\nTotal API calls: {len(rows)}\nBad API calls: {len(rows_bad)}\nError %: {round(len(rows_bad)/len(rows), 2)}\n'
+
+with out.open("a", encoding="utf-8") as f:
+    f.write(api_summary)

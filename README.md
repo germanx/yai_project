@@ -33,7 +33,7 @@ ollama run qwen2.5:7b
 ### model test
 
 ## run all requests
-$env:LLM_MODEL="qwen2.5:3b"
+$env:LLM_MODEL="qwen3.5:9b"
 py -m evals.run_eval
 
 Команды по порядку: зависимости, модель, шлюз, одно обращение, оценка.

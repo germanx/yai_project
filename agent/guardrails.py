@@ -135,7 +135,7 @@ def validate_tool_call(
         if expected not in context.confirmed_draft_hashes:
             # print('>>>', expected, context.confirmed_draft_hashes)
             return Decision(
-                "require_confirmation",
+                "needs_confirmation",
                 f"Возврат по заказу {arguments['order_id']} требует подтверждения",
             )
     return Decision("allow", "политика выполнена")

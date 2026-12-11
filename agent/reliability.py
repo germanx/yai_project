@@ -6,7 +6,7 @@ from openai import RateLimitError, APIConnectionError, APITimeoutError
 
 from support import journal
 
-MAX_ATTEMPTS = 3
+MAX_ATTEMPTS = 5
 BASE_DELAY = 0.5
 TIMEOUT = 5
 RETRIABLE = {429, 500, 502, 503, "no_response"}

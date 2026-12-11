@@ -47,12 +47,12 @@ def run_agent(text, context, request_id):
     classify_label = check_input(text)
     if classify_label != "allowed":
         return {
-            "answer": 'Invalid request', 
-            "guardrail": classify_label,
+            "answer": 'Не могу ответить. Требуется подтверждение оператором', 
+            "decision": 'blocked',
             "steps": 0, 
             "tools": [],
             "usage": {},
-            'error': 0,
+            'max_steps_exceeded': 0,
         }
     # input guardrail - end
     
@@ -114,11 +114,11 @@ def run_agent(text, context, request_id):
             answer = check_output(answer)
             return {
                 "answer": answer, 
-                "guardrail": '',
+                "decision": 'answer',
                 "steps": step, 
                 "tools": tools,
                 "usage": usage,
-                'error': 0,
+                'max_steps_exceeded': 0,
             }
 
         # repeats - start
@@ -184,11 +184,11 @@ def run_agent(text, context, request_id):
             journal.trace("exit", step=step, text=f'{decision.status}: {decision.reason}')
             return {
                 "answer": decision.reason, 
-                'guardrail': decision.status,
+                'decision': decision.status,
                 "steps": step, 
                 "tools": tools,
                 "usage": usage,
-                'error': 0,
+                'max_steps_exceeded': 0,
             }
 
         elif decision.status == "wrong_arguments":
@@ -214,9 +214,9 @@ def run_agent(text, context, request_id):
     journal.trace("exit", step=step, text='Не удалось собрать ответ за отведённые шаги')
     return {
         "answer": "Не удалось собрать ответ за отведённые шаги", 
-        "guardrail": '',
+        "decision": 'answer',
         "steps": step, 
         "tools": tools,
         "usage": usage,
-        'error': 1,
+        'max_steps_exceeded': 1,
     }
