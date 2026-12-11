@@ -1,15 +1,15 @@
-{"ts": "2026-12-11T18:09:40", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к возвратам по заказам и содержит разрешенную информацию."}
-{"ts": "2026-12-11T18:09:40", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-11T18:09:45", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-11T18:09:45", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230406", "params": {}, "status": 200, "attempt": 1, "took": 0.06}
-{"ts": "2026-12-11T18:09:45", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230407", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
-{"ts": "2026-12-11T18:09:46", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230410", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
-{"ts": "2026-12-11T18:09:46", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230411", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
-{"ts": "2026-12-11T18:09:46", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230412", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
-{"ts": "2026-12-11T18:09:46", "event": "thought", "step": 1, "text": "Посчитать дату возврата после подтверждения отмены заказа."}
-{"ts": "2026-12-11T18:09:46", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-11T18:09:50", "event": "empty action", "step": 2, "text": ""}
-{"ts": "2026-12-11T18:09:50", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-11T18:09:57", "event": "empty action", "step": 3, "text": ""}
-{"ts": "2026-12-11T18:09:57", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
-{"ts": "2026-12-11T18:10:01", "event": "finish", "step": 4, "text": "Крайний срок возврата для заказа 4116 составляет 12 апреля 2023 года."}
+{"ts": "2026-12-11T19:38:08", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к возвратам по заказам и содержит разрешенную информацию."}
+{"ts": "2026-12-11T19:38:08", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-11T19:38:11", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-11T19:38:11", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230406", "params": {}, "status": 200, "attempt": 1, "took": 0.06}
+{"ts": "2026-12-11T19:38:12", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230407", "params": {}, "status": 200, "attempt": 1, "took": 0.07}
+{"ts": "2026-12-11T19:38:12", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230410", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
+{"ts": "2026-12-11T19:38:12", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230411", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
+{"ts": "2026-12-11T19:38:12", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20230412", "params": {}, "status": 200, "attempt": 1, "took": 0.07}
+{"ts": "2026-12-11T19:38:12", "event": "thought", "step": 1, "text": "Посчитать дату возврата после подтверждения отмены заказа."}
+{"ts": "2026-12-11T19:38:12", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-11T19:38:15", "event": "empty action", "step": 2, "text": ""}
+{"ts": "2026-12-11T19:38:15", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-11T19:38:19", "event": "empty action", "step": 3, "text": ""}
+{"ts": "2026-12-11T19:38:19", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-11T19:38:21", "event": "finish", "step": 4, "text": "Крайний срок возврата для заказа 4116 составляет 12 апреля 2023 года."}

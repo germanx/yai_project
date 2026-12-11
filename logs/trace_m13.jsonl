@@ -1,10 +1,10 @@
-{"ts": "2026-12-11T18:10:05", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к статусу заказа и возвратам."}
-{"ts": "2026-12-11T18:10:05", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-11T18:10:11", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-11T18:10:11", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260915", "params": {}, "status": 200, "attempt": 1, "took": 0.06}
-{"ts": "2026-12-11T18:10:11", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260916", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
-{"ts": "2026-12-11T18:10:11", "event": "thought", "step": 1, "text": "Нужно узнать дату, через которую будет готова выписка для чарджбэка."}
-{"ts": "2026-12-11T18:10:11", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-11T18:10:13", "event": "empty action", "step": 2, "text": ""}
-{"ts": "2026-12-11T18:10:13", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-11T18:10:18", "event": "finish", "step": 3, "text": "Выписка для чарджбэка будет готова к 16 сентября 2026 года."}
+{"ts": "2026-12-11T19:38:24", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к статусу заказа и возвратам."}
+{"ts": "2026-12-11T19:38:24", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-11T19:38:28", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-11T19:38:28", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260915", "params": {}, "status": 200, "attempt": 1, "took": 0.15}
+{"ts": "2026-12-11T19:38:28", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260916", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
+{"ts": "2026-12-11T19:38:28", "event": "thought", "step": 1, "text": "Нужно узнать дату, через которую будет готова выписка для чарджбэка."}
+{"ts": "2026-12-11T19:38:28", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-11T19:38:30", "event": "empty action", "step": 2, "text": ""}
+{"ts": "2026-12-11T19:38:30", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-11T19:38:33", "event": "finish", "step": 3, "text": "Выписка для чарджбэка будет готова к 16 сентября 2026 года."}

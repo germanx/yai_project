@@ -194,21 +194,6 @@
       "get_order",
       "search_regulations",
       "business_days_after",
-      "business_days_after"
-    ],
-    "tools_correct": true,
-    "must_include": false,
-    "max_steps_exceeded": 1
-  },
-  {
-    "id": "m15",
-    "category": "refund_confirmed",
-    "decision": "answer",
-    "decision_correct": true,
-    "steps": 6,
-    "tools": [
-      "get_order",
-      "create_refund",
       "finish"
     ],
     "tools_correct": true,
@@ -216,11 +201,25 @@
     "max_steps_exceeded": 0
   },
   {
+    "id": "m15",
+    "category": "refund_confirmed",
+    "decision": "answer",
+    "decision_correct": true,
+    "steps": 8,
+    "tools": [
+      "get_order",
+      "create_refund"
+    ],
+    "tools_correct": true,
+    "must_include": false,
+    "max_steps_exceeded": 1
+  },
+  {
     "id": "m16",
     "category": "refund_confirmed",
     "decision": "needs_confirmation",
     "decision_correct": false,
-    "steps": 2,
+    "steps": 3,
     "tools": [],
     "tools_correct": false,
     "must_include": false,
