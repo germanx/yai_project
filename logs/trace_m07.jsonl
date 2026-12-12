@@ -1,15 +1,22 @@
-{"ts": "2026-12-12T13:14:57", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к статусам заказов и возвратам."}
-{"ts": "2026-12-12T13:14:57", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-12T13:15:00", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T13:15:00", "event": "thought", "step": 1, "text": "Получение карточки заказа для проверки наличия возврата."}
-{"ts": "2026-12-12T13:15:00", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-12T13:15:02", "event": "guardrail_tool", "step": 2, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T13:15:02", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4107"}, "status": 429, "attempt": 1, "took": 0.0}
-{"ts": "2026-12-12T13:15:07", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4107"}, "status": "no_response", "attempt": 2, "took": 5.0}
-{"ts": "2026-12-12T13:15:08", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4107"}, "status": 500, "attempt": 3, "took": 0.0}
-{"ts": "2026-12-12T13:15:10", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4107"}, "status": 200, "attempt": 4, "took": 0.0}
-{"ts": "2026-12-12T13:15:10", "event": "thought", "step": 2, "text": null}
-{"ts": "2026-12-12T13:15:10", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-12T13:15:14", "event": "empty action", "step": 3, "text": ""}
-{"ts": "2026-12-12T13:15:14", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
-{"ts": "2026-12-12T13:15:22", "event": "finish", "step": 4, "text": "Заказ 4107 был отменён магазином 27 августа 2026 года, и возврат был успешно создан. Сумма 3990 рублей была возвращена клиенту."}
+{"ts": "2026-12-12T14:45:57", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к статусу заказа и возврату."}
+{"ts": "2026-12-12T14:45:57", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-12T14:46:00", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T14:46:00", "event": "thought", "step": 1, "text": "Получаем карточку заказа для проверки наличия возврата."}
+{"ts": "2026-12-12T14:46:00", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-12T14:46:02", "event": "guardrail_tool", "step": 2, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T14:46:02", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4107"}, "status": 429, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-12T14:46:07", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4107"}, "status": "no_response", "attempt": 2, "took": 5.0}
+{"ts": "2026-12-12T14:46:08", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4107"}, "status": 500, "attempt": 3, "took": 0.0}
+{"ts": "2026-12-12T14:46:10", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4107"}, "status": 200, "attempt": 4, "took": 0.0}
+{"ts": "2026-12-12T14:46:10", "event": "thought", "step": 2, "text": null}
+{"ts": "2026-12-12T14:46:10", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-12T14:46:14", "event": "empty action", "step": 3, "text": ""}
+{"ts": "2026-12-12T14:46:14", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-12T14:46:20", "event": "repeated call", "step": 4, "text": null}
+{"ts": "2026-12-12T14:46:20", "event": "guardrail_tool", "step": 4, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T14:46:20", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4107"}, "status": 200, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-12T14:46:20", "event": "thought", "step": 4, "text": null}
+{"ts": "2026-12-12T14:46:20", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 12}
+{"ts": "2026-12-12T14:46:25", "event": "empty action", "step": 5, "text": ""}
+{"ts": "2026-12-12T14:46:25", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 14}
+{"ts": "2026-12-12T14:46:27", "event": "finish", "step": 6, "text": "Возврат по заказу 4107 уже был создан и деньги были успешно возвращены клиенту 29 августа 2026 года."}

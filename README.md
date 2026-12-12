@@ -36,6 +36,7 @@ ollama run qwen2.5:7b
 ```
 $env:LLM_MODEL="qwen2.5:7b"
 export LLM_MODEL="qwen2.5:7b"
+
 python3 -m evals.run_eval
 ```
 

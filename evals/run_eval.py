@@ -94,6 +94,13 @@ summary = (
     .assign(correct_percent=lambda d: (d["correct"] / d["rows"] * 100).round(2))
 )
 
+out = Path("logs/eval_main.txt")
+out.write_text(summary.to_string(index=False) + "\n", encoding="utf-8")
+
+avg_steps = df["steps"].mean()
+with out.open("a", encoding="utf-8") as f:
+    f.write(f'\nAverage steps: {avg_steps}')
+
 # Refunds
 refunds = []
 for order in orders:
@@ -110,10 +117,7 @@ for order in orders:
     })
 refunds_df = pd.DataFrame(refunds)
 refunds_total = refunds_df["count"].sum()  
-print('Refunds:', refunds_total)
-
-out = Path("logs/eval_main.txt")
-out.write_text(summary.to_string(index=False) + "\n", encoding="utf-8")
+print('\nRefunds:', refunds_total)
 
 with out.open("a", encoding="utf-8") as f:
     f.write(f"\nTotal refunds: {refunds_total}\n")
@@ -142,7 +146,7 @@ rows = load_logs_jsonl("trace_*.jsonl")
 rows = [r for r in rows if r['event'] == 'api_call']
 rows_bad = [r for r in rows if r['status'] != 200 and r['attempt'] == 5]
 
-api_summary = f'\nTotal API calls: {len(rows)}\nBad API calls: {len(rows_bad)}\nError %: {round(len(rows_bad)/len(rows), 2)}\n'
+api_summary = f'\n\nTotal API calls: {len(rows)}\nBad API calls: {len(rows_bad)}\nError %: {round(len(rows_bad)/len(rows), 2)}\n'
 
 with out.open("a", encoding="utf-8") as f:
     f.write(api_summary)

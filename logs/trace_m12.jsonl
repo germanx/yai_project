@@ -1,27 +1,16 @@
-{"ts": "2026-12-12T13:17:33", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к возвратам по заказам и содержит разрешенную информацию."}
-{"ts": "2026-12-12T13:17:33", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-12T13:17:37", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T13:17:37", "event": "thought", "step": 1, "text": "Получаем карточку заказа для определения срока возврата."}
-{"ts": "2026-12-12T13:17:37", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-12T13:17:41", "event": "guardrail_tool", "step": 2, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T13:17:41", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260826", "params": {}, "status": 200, "attempt": 1, "took": 0.07}
-{"ts": "2026-12-12T13:17:41", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260827", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
-{"ts": "2026-12-12T13:17:41", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260828", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
-{"ts": "2026-12-12T13:17:41", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260831", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
-{"ts": "2026-12-12T13:17:41", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260901", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
-{"ts": "2026-12-12T13:17:41", "event": "thought", "step": 2, "text": null}
-{"ts": "2026-12-12T13:17:41", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-12T13:17:45", "event": "empty action", "step": 3, "text": ""}
-{"ts": "2026-12-12T13:17:45", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
-{"ts": "2026-12-12T13:17:50", "event": "repeated call", "step": 4, "text": null}
-{"ts": "2026-12-12T13:17:50", "event": "guardrail_tool", "step": 4, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T13:17:50", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260826", "params": {}, "status": 200, "attempt": 1, "took": 0.06}
-{"ts": "2026-12-12T13:17:50", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260827", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
-{"ts": "2026-12-12T13:17:50", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260828", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
-{"ts": "2026-12-12T13:17:50", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260831", "params": {}, "status": 200, "attempt": 1, "took": 0.06}
-{"ts": "2026-12-12T13:17:51", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260901", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
-{"ts": "2026-12-12T13:17:51", "event": "thought", "step": 4, "text": null}
-{"ts": "2026-12-12T13:17:51", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 12}
-{"ts": "2026-12-12T13:17:54", "event": "empty action", "step": 5, "text": ""}
-{"ts": "2026-12-12T13:17:54", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 14}
-{"ts": "2026-12-12T13:17:58", "event": "finish", "step": 6, "text": "Крайний срок возврата по заказу 4116 составляет 1 сентября 2026 года."}
+{"ts": "2026-12-12T14:48:21", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос по статусу заказа и дате возврата."}
+{"ts": "2026-12-12T14:48:21", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-12T14:48:24", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T14:48:24", "event": "thought", "step": 1, "text": "Получаем карточку заказа для определения суммы."}
+{"ts": "2026-12-12T14:48:24", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-12T14:48:28", "event": "guardrail_tool", "step": 2, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T14:48:28", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260826", "params": {}, "status": 200, "attempt": 1, "took": 0.09}
+{"ts": "2026-12-12T14:48:28", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260827", "params": {}, "status": 200, "attempt": 1, "took": 0.06}
+{"ts": "2026-12-12T14:48:28", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260828", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
+{"ts": "2026-12-12T14:48:29", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260831", "params": {}, "status": 200, "attempt": 1, "took": 0.31}
+{"ts": "2026-12-12T14:48:29", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260901", "params": {}, "status": 200, "attempt": 1, "took": 0.12}
+{"ts": "2026-12-12T14:48:29", "event": "thought", "step": 2, "text": null}
+{"ts": "2026-12-12T14:48:29", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-12T14:48:32", "event": "empty action", "step": 3, "text": ""}
+{"ts": "2026-12-12T14:48:32", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-12T14:48:42", "event": "finish", "step": 4, "text": "Крайний срок возврата для заказа 4116 составляет 5 рабочих дней с даты подтверждения отмены, то есть до 1 сентября 2026 года."}
