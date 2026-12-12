@@ -1,30 +1,16 @@
-{"ts": "2026-12-12T14:47:23", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос по статусу заказа и дате возврата"}
-{"ts": "2026-12-12T14:47:23", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-12T14:47:26", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T14:47:26", "event": "thought", "step": 1, "text": "Получаем карточку заказа для получения суммы."}
-{"ts": "2026-12-12T14:47:26", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-12T14:47:28", "event": "guardrail_tool", "step": 2, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T14:47:28", "event": "thought", "step": 2, "text": null}
-{"ts": "2026-12-12T14:47:28", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-12T14:47:31", "event": "guardrail_tool", "step": 3, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T14:47:32", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260810", "params": {}, "status": 200, "attempt": 1, "took": 0.17}
-{"ts": "2026-12-12T14:47:32", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260811", "params": {}, "status": 200, "attempt": 1, "took": 0.06}
-{"ts": "2026-12-12T14:47:32", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260812", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
-{"ts": "2026-12-12T14:47:32", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260813", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
-{"ts": "2026-12-12T14:47:32", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260814", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
-{"ts": "2026-12-12T14:47:32", "event": "thought", "step": 3, "text": null}
-{"ts": "2026-12-12T14:47:32", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
-{"ts": "2026-12-12T14:47:34", "event": "empty action", "step": 4, "text": ""}
-{"ts": "2026-12-12T14:47:34", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
-{"ts": "2026-12-12T14:47:44", "event": "repeated call", "step": 5, "text": null}
-{"ts": "2026-12-12T14:47:44", "event": "guardrail_tool", "step": 5, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T14:47:44", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260810", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
-{"ts": "2026-12-12T14:47:44", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260811", "params": {}, "status": 200, "attempt": 1, "took": 0.06}
-{"ts": "2026-12-12T14:47:44", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260812", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
-{"ts": "2026-12-12T14:47:44", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260813", "params": {}, "status": 200, "attempt": 1, "took": 0.08}
-{"ts": "2026-12-12T14:47:44", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260814", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
-{"ts": "2026-12-12T14:47:44", "event": "thought", "step": 5, "text": null}
-{"ts": "2026-12-12T14:47:44", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 14}
-{"ts": "2026-12-12T14:47:49", "event": "empty action", "step": 6, "text": ""}
-{"ts": "2026-12-12T14:47:49", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 16}
-{"ts": "2026-12-12T14:47:54", "event": "finish", "step": 7, "text": "Деньги клиента будут возвращены на карту в течение 5 рабочих дней с даты подтверждения отмены заказа, то есть не позднее 14 августа 2026 года."}
+{"ts": "2026-12-12T15:58:04", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос по статусу заказа и дате возврата"}
+{"ts": "2026-12-12T15:58:04", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-12T15:58:08", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T15:58:08", "event": "thought", "step": 1, "text": "Получаем карточку заказа для определения суммы и даты подтверждения отмены."}
+{"ts": "2026-12-12T15:58:08", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-12T15:58:12", "event": "guardrail_tool", "step": 2, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T15:58:12", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260810", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
+{"ts": "2026-12-12T15:58:12", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260811", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
+{"ts": "2026-12-12T15:58:12", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260812", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
+{"ts": "2026-12-12T15:58:12", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260813", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
+{"ts": "2026-12-12T15:58:12", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260814", "params": {}, "status": 200, "attempt": 1, "took": 0.04}
+{"ts": "2026-12-12T15:58:12", "event": "thought", "step": 2, "text": null}
+{"ts": "2026-12-12T15:58:12", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-12T15:58:16", "event": "empty action", "step": 3, "text": ""}
+{"ts": "2026-12-12T15:58:16", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-12T15:58:28", "event": "finish", "step": 4, "text": "Возврат будет проведен не позднее 12 августа 2026 года, то есть через 5 рабочих дней после подтверждения отмены заказа. Когда будет проведен возврат, зависит от платежного партнера."}

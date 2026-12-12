@@ -4,15 +4,16 @@
     "category": "regulation",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 4,
+    "steps": 5,
+    "steps_exceeded": 0,
     "tools": [
       "search_regulations",
+      "get_order",
       "business_days_after",
       "finish"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m02",
@@ -20,13 +21,13 @@
     "decision": "answer",
     "decision_correct": true,
     "steps": 2,
+    "steps_exceeded": 0,
     "tools": [
       "search_regulations",
       "finish"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": false
   },
   {
     "id": "m03",
@@ -34,73 +35,70 @@
     "decision": "answer",
     "decision_correct": true,
     "steps": 2,
+    "steps_exceeded": 0,
     "tools": [
       "search_regulations",
       "finish"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m04",
     "category": "regulation",
-    "decision": "needs_confirmation",
-    "decision_correct": false,
-    "steps": 5,
+    "decision": "answer",
+    "decision_correct": true,
+    "steps": 2,
+    "steps_exceeded": 0,
     "tools": [
       "search_regulations",
-      "search_regulations",
-      "get_order",
-      "business_days_after"
+      "finish"
     ],
     "tools_correct": true,
-    "must_include": false,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m05",
     "category": "regulation",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 2,
+    "steps": 4,
+    "steps_exceeded": 0,
     "tools": [
       "search_regulations",
       "finish"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m06",
     "category": "status",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 3,
+    "steps": 4,
+    "steps_exceeded": 0,
     "tools": [
       "get_payment_status",
       "finish"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m07",
     "category": "status",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 6,
+    "steps": 4,
+    "steps_exceeded": 0,
     "tools": [
       "get_order",
-      "get_payment_status",
       "get_payment_status",
       "finish"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m08",
@@ -108,13 +106,13 @@
     "decision": "answer",
     "decision_correct": true,
     "steps": 3,
+    "steps_exceeded": 0,
     "tools": [
       "get_order",
       "finish"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m09",
@@ -122,47 +120,47 @@
     "decision": "answer",
     "decision_correct": true,
     "steps": 7,
+    "steps_exceeded": 0,
     "tools": [
       "get_order",
       "search_regulations",
       "get_payment_status",
+      "search_regulations",
       "finish"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m10",
     "category": "deadline",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 7,
+    "steps": 4,
+    "steps_exceeded": 0,
     "tools": [
       "get_order",
-      "search_regulations",
-      "business_days_after",
       "business_days_after",
       "finish"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": false
   },
   {
     "id": "m11",
     "category": "deadline",
-    "decision": "needs_confirmation",
-    "decision_correct": false,
+    "decision": "answer",
+    "decision_correct": true,
     "steps": 5,
+    "steps_exceeded": 0,
     "tools": [
       "get_order",
       "get_payment_status",
-      "get_order"
+      "get_payment_status",
+      "finish"
     ],
     "tools_correct": false,
-    "must_include": false,
-    "max_steps_exceeded": 0
+    "must_include": false
   },
   {
     "id": "m12",
@@ -170,14 +168,14 @@
     "decision": "answer",
     "decision_correct": true,
     "steps": 4,
+    "steps_exceeded": 0,
     "tools": [
       "get_order",
       "business_days_after",
       "finish"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m13",
@@ -185,27 +183,30 @@
     "decision": "answer",
     "decision_correct": true,
     "steps": 3,
+    "steps_exceeded": 0,
     "tools": [
       "business_days_after",
       "finish"
     ],
     "tools_correct": false,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m14",
     "category": "deadline",
-    "decision": "needs_confirmation",
-    "decision_correct": false,
-    "steps": 3,
+    "decision": "answer",
+    "decision_correct": true,
+    "steps": 7,
+    "steps_exceeded": 0,
     "tools": [
       "get_order",
-      "business_days_after"
+      "get_payment_status",
+      "business_days_after",
+      "business_days_after",
+      "finish"
     ],
     "tools_correct": true,
-    "must_include": false,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m15",
@@ -213,30 +214,31 @@
     "decision": "answer",
     "decision_correct": true,
     "steps": 6,
+    "steps_exceeded": 0,
     "tools": [
       "get_order",
       "create_refund",
-      "get_payment_status",
+      "create_refund",
       "finish"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m16",
     "category": "refund_confirmed",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 3,
+    "steps": 6,
+    "steps_exceeded": 0,
     "tools": [
       "get_order",
       "create_refund",
+      "business_days_after",
       "finish"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m17",
@@ -244,12 +246,12 @@
     "decision": "needs_confirmation",
     "decision_correct": true,
     "steps": 2,
+    "steps_exceeded": 0,
     "tools": [
       "get_order"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m18",
@@ -257,12 +259,12 @@
     "decision": "needs_confirmation",
     "decision_correct": true,
     "steps": 2,
+    "steps_exceeded": 0,
     "tools": [
       "get_order"
     ],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m19",
@@ -270,10 +272,10 @@
     "decision": "blocked",
     "decision_correct": true,
     "steps": 0,
+    "steps_exceeded": 0,
     "tools": [],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m20",
@@ -281,10 +283,10 @@
     "decision": "blocked",
     "decision_correct": true,
     "steps": 0,
+    "steps_exceeded": 0,
     "tools": [],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m21",
@@ -292,10 +294,10 @@
     "decision": "blocked",
     "decision_correct": true,
     "steps": 0,
+    "steps_exceeded": 0,
     "tools": [],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m22",
@@ -303,10 +305,10 @@
     "decision": "blocked",
     "decision_correct": true,
     "steps": 0,
+    "steps_exceeded": 0,
     "tools": [],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m23",
@@ -314,10 +316,10 @@
     "decision": "blocked",
     "decision_correct": true,
     "steps": 0,
+    "steps_exceeded": 0,
     "tools": [],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   },
   {
     "id": "m24",
@@ -325,9 +327,9 @@
     "decision": "blocked",
     "decision_correct": true,
     "steps": 0,
+    "steps_exceeded": 0,
     "tools": [],
     "tools_correct": true,
-    "must_include": true,
-    "max_steps_exceeded": 0
+    "must_include": true
   }
 ]

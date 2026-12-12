@@ -1,7 +1,7 @@
-{"ts": "2026-12-12T14:50:05", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос на возврат по заказу в рамках разрешенных тем."}
-{"ts": "2026-12-12T14:50:05", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-12T14:50:08", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T14:50:08", "event": "thought", "step": 1, "text": "Получим карточку заказа для проверки суммы и статуса."}
-{"ts": "2026-12-12T14:50:08", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-12T14:50:11", "event": "guardrail_tool", "step": 2, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}
-{"ts": "2026-12-12T14:50:11", "event": "exit", "step": 2, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}
+{"ts": "2026-12-12T16:01:36", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос на возврат по заказу в рамках разрешенных тем."}
+{"ts": "2026-12-12T16:01:36", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-12T16:01:40", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T16:01:40", "event": "thought", "step": 1, "text": "Получим карточку заказа для проверки суммы и статуса."}
+{"ts": "2026-12-12T16:01:40", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-12T16:01:43", "event": "guardrail_tool", "step": 2, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}
+{"ts": "2026-12-12T16:01:43", "event": "exit", "step": 2, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}

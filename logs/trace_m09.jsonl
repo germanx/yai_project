@@ -1,19 +1,20 @@
-{"ts": "2026-12-12T14:46:42", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос по статусу заказа и регламенту обслуживания."}
-{"ts": "2026-12-12T14:46:42", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-12T14:46:45", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T14:46:45", "event": "thought", "step": 1, "text": "Получаем карточку заказа для проверки статуса и суммы."}
-{"ts": "2026-12-12T14:46:45", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-12T14:46:48", "event": "guardrail_tool", "step": 2, "text": "wrong_arguments: неверный тип аргумента query"}
-{"ts": "2026-12-12T14:46:48", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-12T14:46:50", "event": "guardrail_tool", "step": 3, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T14:46:50", "event": "thought", "step": 3, "text": "найти правила по просрочке заказа"}
-{"ts": "2026-12-12T14:46:50", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
-{"ts": "2026-12-12T14:47:01", "event": "empty action", "step": 4, "text": ""}
-{"ts": "2026-12-12T14:47:01", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
-{"ts": "2026-12-12T14:47:06", "event": "empty action", "step": 5, "text": ""}
-{"ts": "2026-12-12T14:47:06", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 12}
-{"ts": "2026-12-12T14:47:07", "event": "guardrail_tool", "step": 6, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T14:47:07", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4103"}, "status": 200, "attempt": 1, "took": 0.0}
-{"ts": "2026-12-12T14:47:07", "event": "thought", "step": 6, "text": null}
-{"ts": "2026-12-12T14:47:07", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 14}
-{"ts": "2026-12-12T14:47:20", "event": "finish", "step": 7, "text": "Заказ 4103 просрочен. В первые 7 календарных дней после просрочки сервис «Долька» напоминает клиенту о платеже, а затем приостанавливает доступ к новым покупкам в рассрочку до полного погашения задолженности. Дальнейшие действия не требуются."}
+{"ts": "2026-12-12T15:57:06", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос по статусу заказа и регламенту обслуживания."}
+{"ts": "2026-12-12T15:57:06", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-12T15:57:11", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T15:57:11", "event": "thought", "step": 1, "text": "Получаем карточку заказа для проверки статуса и суммы."}
+{"ts": "2026-12-12T15:57:11", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-12T15:57:15", "event": "guardrail_tool", "step": 2, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T15:57:15", "event": "thought", "step": 2, "text": "Ищем информацию о действиях при просрочке возвратов."}
+{"ts": "2026-12-12T15:57:15", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-12T15:57:26", "event": "empty action", "step": 3, "text": ""}
+{"ts": "2026-12-12T15:57:26", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-12T15:57:33", "event": "guardrail_tool", "step": 4, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T15:57:33", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4103"}, "status": 200, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-12T15:57:33", "event": "thought", "step": 4, "text": null}
+{"ts": "2026-12-12T15:57:33", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
+{"ts": "2026-12-12T15:57:43", "event": "guardrail_tool", "step": 5, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T15:57:43", "event": "thought", "step": 5, "text": null}
+{"ts": "2026-12-12T15:57:43", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 12}
+{"ts": "2026-12-12T15:57:51", "event": "empty action", "step": 6, "text": ""}
+{"ts": "2026-12-12T15:57:51", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 14}
+{"ts": "2026-12-12T15:57:59", "event": "finish", "step": 7, "text": "Заказ 4103 просрочен. Согласно регламенту, при просрочке сервис не начисляет штрафы и пени в первые 7 календарных дней, а напоминает клиенту о платеже. После 7 дней доступ к новым покупкам в рассрочку приостанавливается до погашения задолженности."}

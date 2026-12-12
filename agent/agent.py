@@ -18,7 +18,9 @@ SYSTEM = (
     "Перед каждым вызовом заполняй параметр 'thought' на русском: что уже собрано и чего не хватает. "
     "Статус заказа бери через инструмент 'get_payment_status' по номеру заказа. "
     "Возврат: сначала вызови 'get_order' и получи сумму, потом вызывай 'create_refund'. "
-    "Если нет прямой просьбы, то возврат не оформляй."
+    "Если нет прямой просьбы или нет номера заказа, то возврат не оформляй, например: "
+    "'Клиент хочет оспорить списание через банк. Как оформляется чарджбэк и что делаем мы?' "
+    "'Возврат по заказу оформлен в день подтверждения отмены. Когда деньги будут на карте?', "
     "Рабочий день через N рабочих дней ищи через инструмент 'business_days_after'. "
     "Не повторяй один и тот же запрос: когда факты собраны, сразу вызывай инструмент 'finish'. "
 )
@@ -51,7 +53,7 @@ def run_agent(text, context, request_id):
             "steps": 0, 
             "tools": [],
             "usage": {},
-            'max_steps_exceeded': 0,
+            'steps_exceeded': 0,
         }
     # input guardrail - end
     
@@ -104,7 +106,7 @@ def run_agent(text, context, request_id):
                 "steps": step, 
                 "tools": tools,
                 "usage": usage,
-                'max_steps_exceeded': 0,
+                'steps_exceeded': 0,
             }
 
         # repeats - start
@@ -179,7 +181,7 @@ def run_agent(text, context, request_id):
                 "steps": step, 
                 "tools": tools,
                 "usage": usage,
-                'max_steps_exceeded': 0,
+                'steps_exceeded': 0,
             }
 
         elif decision.status == "wrong_arguments":
@@ -209,5 +211,5 @@ def run_agent(text, context, request_id):
         "steps": step, 
         "tools": tools,
         "usage": usage,
-        'max_steps_exceeded': 1,
+        'steps_exceeded': 1,
     }

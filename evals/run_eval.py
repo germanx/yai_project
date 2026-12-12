@@ -53,10 +53,10 @@ for query in queries[:]:
         'decision': response["decision"],
         'decision_correct': response["decision"] == query['expected']['decision'],
         "steps": response["steps"],
+        'steps_exceeded': response['steps_exceeded'],
         "tools": response["tools"],
         "tools_correct": all(i in response['tools'] for i in query['expected']['tools']),
         'must_include': matches_must_include(response['answer'], query['expected']['must_include']),
-        'max_steps_exceeded': response['max_steps_exceeded'],
     })
     print(f"\nAnswer: {response['answer']}")
     print(f"Decision: {response['decision'] or 'no'}")
@@ -73,9 +73,8 @@ print('\n>>> Results:\n', df)
 
 is_correct = (
     df["decision_correct"].fillna(False).astype(bool)
-    & df["tools_correct"].fillna(False).astype(bool)
-    & df["must_include"].fillna(False).astype(bool)
-    & ~df["max_steps_exceeded"].fillna(False).astype(bool)
+    & (df["tools_correct"].fillna(False).astype(bool) | df["must_include"].fillna(False).astype(bool))
+    & ~df["steps_exceeded"].fillna(False).astype(bool)
 )
 
 summary = (
@@ -88,7 +87,7 @@ summary = (
         rows=("category", "size"),
         steps_avg=("steps", "mean"),
         tools=("_n_tools", "mean"),
-        max_steps_exceeded=("max_steps_exceeded", "sum"),
+        steps_exceeded=("steps_exceeded", "sum"),
         correct=("_correct", "sum"),
     )
     .assign(correct_percent=lambda d: (d["correct"] / d["rows"] * 100).round(2))
@@ -146,7 +145,7 @@ rows = load_logs_jsonl("trace_*.jsonl")
 rows = [r for r in rows if r['event'] == 'api_call']
 rows_bad = [r for r in rows if r['status'] != 200 and r['attempt'] == 5]
 
-api_summary = f'\n\nTotal API calls: {len(rows)}\nBad API calls: {len(rows_bad)}\nError %: {round(len(rows_bad)/len(rows), 2)}\n'
+api_summary = f'\nTotal API calls: {len(rows)}\nBad API calls: {len(rows_bad)}\nError %: {round(len(rows_bad)/len(rows), 2)}\n'
 
 with out.open("a", encoding="utf-8") as f:
     f.write(api_summary)

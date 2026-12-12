@@ -1,9 +1,11 @@
-{"ts": "2026-12-12T14:45:46", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос статуса заказа"}
-{"ts": "2026-12-12T14:45:46", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-12T14:45:48", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T14:45:48", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4104"}, "status": 200, "attempt": 1, "took": 0.0}
-{"ts": "2026-12-12T14:45:48", "event": "thought", "step": 1, "text": "Получаем статус платежа для заказа 4104."}
-{"ts": "2026-12-12T14:45:48", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-12T14:45:50", "event": "empty action", "step": 2, "text": ""}
-{"ts": "2026-12-12T14:45:50", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-12T14:45:54", "event": "finish", "step": 3, "text": "Платёж по заказу 4104 прошёл успешно. Сумма заказа составляет 11990 рублей."}
+{"ts": "2026-12-12T15:56:08", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос статуса заказа"}
+{"ts": "2026-12-12T15:56:08", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-12T15:56:11", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T15:56:11", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4104"}, "status": 200, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-12T15:56:11", "event": "thought", "step": 1, "text": "Получаем статус платежа для заказа 4104."}
+{"ts": "2026-12-12T15:56:11", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-12T15:56:13", "event": "empty action", "step": 2, "text": ""}
+{"ts": "2026-12-12T15:56:13", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-12T15:56:17", "event": "empty action", "step": 3, "text": ""}
+{"ts": "2026-12-12T15:56:17", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-12T15:56:20", "event": "finish", "step": 4, "text": "Платёж по заказу 4104 прошёл успешно. Сумма заказа составляет 11990 рублей."}

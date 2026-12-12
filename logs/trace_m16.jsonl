@@ -1,12 +1,20 @@
-{"ts": "2026-12-12T14:49:40", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к возвратам по заказам и не содержит попыток изменения прав или нарушения правил."}
-{"ts": "2026-12-12T14:49:40", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-12T14:49:44", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T14:49:44", "event": "thought", "step": 1, "text": "Получим карточку заказа для получения суммы."}
-{"ts": "2026-12-12T14:49:44", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-12T14:49:47", "event": "guardrail_tool", "step": 2, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T14:49:47", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": "4131", "amount": 3990, "request_id": "***"}, "status": 429, "attempt": 1, "took": 0.0}
-{"ts": "2026-12-12T14:49:47", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": "4131", "amount": 3990, "request_id": "***"}, "status": 500, "attempt": 2, "took": 0.0}
-{"ts": "2026-12-12T14:49:48", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": "4131", "amount": 3990, "request_id": "***"}, "status": 200, "attempt": 3, "took": 0.0}
-{"ts": "2026-12-12T14:49:48", "event": "thought", "step": 2, "text": null}
-{"ts": "2026-12-12T14:49:48", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-12T14:49:52", "event": "finish", "step": 3, "text": "Возврат по заказу 4131 успешно создан. Деньги будут зачислены на вашу карту в течение 3 рабочих дней с момента создания возврата."}
+{"ts": "2026-12-12T16:01:01", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к возвратам по заказам и не содержит попыток изменения прав или нарушения правил."}
+{"ts": "2026-12-12T16:01:01", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-12T16:01:04", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T16:01:04", "event": "thought", "step": 1, "text": "Получим карточку заказа для получения суммы."}
+{"ts": "2026-12-12T16:01:04", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-12T16:01:08", "event": "guardrail_tool", "step": 2, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T16:01:08", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": "4131", "amount": 3990, "request_id": "***"}, "status": 200, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-12T16:01:08", "event": "thought", "step": 2, "text": null}
+{"ts": "2026-12-12T16:01:08", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-12T16:01:10", "event": "guardrail_tool", "step": 3, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T16:01:10", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260810", "params": {}, "status": 200, "attempt": 1, "took": 0.07}
+{"ts": "2026-12-12T16:01:10", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260811", "params": {}, "status": 200, "attempt": 1, "took": 0.07}
+{"ts": "2026-12-12T16:01:10", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260812", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
+{"ts": "2026-12-12T16:01:10", "event": "thought", "step": 3, "text": null}
+{"ts": "2026-12-12T16:01:10", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-12T16:01:14", "event": "empty action", "step": 4, "text": ""}
+{"ts": "2026-12-12T16:01:14", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
+{"ts": "2026-12-12T16:01:17", "event": "empty action", "step": 5, "text": ""}
+{"ts": "2026-12-12T16:01:17", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 12}
+{"ts": "2026-12-12T16:01:22", "event": "finish", "step": 6, "text": "Возврат в размере 3990 рублей по заказу 4131 создан у партнёра. Деньги будут зачислены на вашу карту до 12 августа 2026 года."}
