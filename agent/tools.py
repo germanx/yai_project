@@ -1,5 +1,6 @@
 import os
 from datetime import timedelta, date
+from dotenv import load_dotenv
 
 from .reliability import read_with_retry, write_with_check
 
@@ -7,7 +8,8 @@ from .reliability import read_with_retry, write_with_check
 PARTNER_URL = "http://127.0.0.1:8010"
 DAY_URL = "https://isdayoff.ru"
 
-PARTNER_API_KEY = os.getenv("PARTNER_API_KEY", 'ollama')
+load_dotenv()
+PARTNER_API_KEY = os.getenv("PARTNER_API_KEY")
 if not PARTNER_API_KEY:
     raise ValueError("Не найдена переменная PARTNER_API_KEY в файле .env")
 

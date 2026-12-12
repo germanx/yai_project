@@ -73,6 +73,7 @@ class PolicyContext:
     """Хранит доверенные ограничения текущего пользователя."""
     allowed_order_ids: frozenset[str]
     confirmed_draft_hashes: frozenset[str]
+    confirmed_refunds: frozenset[str]
 
 
 @dataclass(frozen=True)
@@ -91,7 +92,6 @@ def check_input(text: str) -> str:
 
     journal.trace("guardrail_input", step=0, text=f'{classify_label}\n{classify_reason}')
     return classify_label
-
 
 ###############
 def validate_tool_call(
@@ -114,7 +114,7 @@ def validate_tool_call(
         "search_regulations": {"query"},
         "get_order": {"order_id"},
         "get_payment_status": {"order_id"},
-        "create_refund": {"order_id", "amount"},
+        "create_refund": {"order_id", "amount", "request_id"},
         "business_days_after": {"start_date", "days"},
     }
     if set(arguments) != expected_fields[name]:
@@ -130,16 +130,17 @@ def validate_tool_call(
                 "not_found",
                 f"Заказ {arguments['order_id']} не найден",
             )
-    if name == "create_refund":
-        expected = f"{int(arguments['order_id'])}_{int(arguments['amount'])}"
-        if expected not in context.confirmed_draft_hashes:
-            # print('>>>', expected, context.confirmed_draft_hashes)
-            return Decision(
-                "needs_confirmation",
-                f"Возврат по заказу {arguments['order_id']} требует подтверждения",
-            )
+        if name == "create_refund":
+            expected_hash = f"{int(arguments['order_id'])}_{int(arguments['amount'])}"
+            expected_req = arguments['request_id']
+            if expected_hash not in context.confirmed_draft_hashes \
+            or expected_req not in context.confirmed_refunds:
+                return Decision(
+                    "needs_confirmation",
+                    f"Возврат по заказу {arguments['order_id']} требует подтверждения",
+                )
+        # print('>>>', expected, context.confirmed_refunds)
     return Decision("allow", "политика выполнена")
-
 
 #############
 def check_output(text: str) -> str:

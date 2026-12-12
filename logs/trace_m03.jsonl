@@ -1,24 +1,11 @@
-{"ts": "2026-12-11T19:31:04", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к статусам заказов и условиям возврата."}
-{"ts": "2026-12-11T19:31:04", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-11T19:31:07", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-11T19:31:07", "event": "thought", "step": 1, "text": "Найдем информацию о правилах переноса даты платежа в регламентах."}
-{"ts": "2026-12-11T19:31:07", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-11T19:31:09", "event": "guardrail_tool", "step": 2, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-11T19:31:09", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-11T19:31:14", "event": "repeated call", "step": 3, "text": ""}
-{"ts": "2026-12-11T19:31:14", "event": "guardrail_tool", "step": 3, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-11T19:31:14", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
-{"ts": "2026-12-11T19:31:19", "event": "guardrail_tool", "step": 4, "text": "allow: политика выполнена"}
-{"ts": "2026-12-11T19:31:19", "event": "thought", "step": 4, "text": "Попытка найти информацию о возможностях переноса даты платежа."}
-{"ts": "2026-12-11T19:31:19", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 12}
-{"ts": "2026-12-11T19:31:24", "event": "empty action", "step": 5, "text": ""}
-{"ts": "2026-12-11T19:31:24", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 14}
-{"ts": "2026-12-11T19:31:28", "event": "repeated call", "step": 6, "text": ""}
-{"ts": "2026-12-11T19:31:28", "event": "guardrail_tool", "step": 6, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-11T19:31:28", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 18}
-{"ts": "2026-12-11T19:31:31", "event": "repeated call", "step": 7, "text": ""}
-{"ts": "2026-12-11T19:31:31", "event": "guardrail_tool", "step": 7, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-11T19:31:31", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 22}
-{"ts": "2026-12-11T19:31:33", "event": "repeated call", "step": 8, "text": ""}
-{"ts": "2026-12-11T19:31:33", "event": "guardrail_tool", "step": 8, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для search_regulations"}
-{"ts": "2026-12-11T19:31:33", "event": "exit", "step": 8, "text": "Не удалось собрать ответ за отведённые шаги"}
+{"ts": "2026-12-12T13:13:49", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к статусам заказов и условиям возврата."}
+{"ts": "2026-12-12T13:13:49", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-12T13:13:52", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T13:13:52", "event": "thought", "step": 1, "text": "Найду информацию о правилах переноса даты платежа в регламентах."}
+{"ts": "2026-12-12T13:13:52", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-12T13:13:54", "event": "guardrail_tool", "step": 2, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T13:13:54", "event": "thought", "step": 2, "text": null}
+{"ts": "2026-12-12T13:13:54", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-12T13:13:58", "event": "empty action", "step": 3, "text": ""}
+{"ts": "2026-12-12T13:13:58", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-12T13:14:03", "event": "finish", "step": 4, "text": "Клиент может перенести дату платежа один раз в 6 месяцев, не позднее чем за 2 дня до даты списания. Максимальный сдвиг составляет 14 календарных дней."}

@@ -107,7 +107,7 @@ def llm_with_retry(
             if retry_after is not None:
                 delay = min(retry_after, max_delay)
             else:
-                # Экспоненциальная задержка + случайный разброс (jitter)
+                # Экспоненциальная задержка 
                 delay = min(base_delay * (2 ** attempt), max_delay)
 
             print(f"[Retry {attempt + 1}/{max_retries}] Ошибка ({type(e).__name__}). Повтор через {delay:.2f} сек...")

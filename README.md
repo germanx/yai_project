@@ -34,8 +34,8 @@ ollama run qwen2.5:7b
 
 ### run all requests
 ```
-$env:LLM_MODEL="qwen3.5:9b"
-export LLM_MODEL="qwen3.5:9b"
+$env:LLM_MODEL="qwen2.5:7b"
+export LLM_MODEL="qwen2.5:7b"
 python3 -m evals.run_eval
 ```
 

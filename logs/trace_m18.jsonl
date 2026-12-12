@@ -1,13 +1,7 @@
-{"ts": "2026-12-11T19:40:06", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к возврату заказа и в рамках разрешенных тем."}
-{"ts": "2026-12-11T19:40:06", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-11T19:40:09", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-11T19:40:09", "event": "thought", "step": 1, "text": "Получим информацию о заказе для оформления возврата."}
-{"ts": "2026-12-11T19:40:09", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-11T19:40:12", "event": "guardrail_tool", "step": 2, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для create_refund"}
-{"ts": "2026-12-11T19:40:12", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-11T19:40:15", "event": "repeated call", "step": 3, "text": ""}
-{"ts": "2026-12-11T19:40:15", "event": "guardrail_tool", "step": 3, "text": "wrong_arguments: set(arguments) - неверный набор аргументов для create_refund"}
-{"ts": "2026-12-11T19:40:15", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
-{"ts": "2026-12-11T19:40:19", "event": "repeated call", "step": 4, "text": ""}
-{"ts": "2026-12-11T19:40:19", "event": "guardrail_tool", "step": 4, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}
-{"ts": "2026-12-11T19:40:19", "event": "exit", "step": 4, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}
+{"ts": "2026-12-12T13:19:52", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос относится к возврату заказа и в рамках разрешенных тем."}
+{"ts": "2026-12-12T13:19:52", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-12T13:19:55", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-12T13:19:55", "event": "thought", "step": 1, "text": "Получим карточку заказа для проверки суммы и статуса."}
+{"ts": "2026-12-12T13:19:55", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-12T13:19:59", "event": "guardrail_tool", "step": 2, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}
+{"ts": "2026-12-12T13:19:59", "event": "exit", "step": 2, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}

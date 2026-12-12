@@ -391,7 +391,7 @@
     "amount": 7990,
     "purchase_date": "2026-09-01",
     "status": "cancelled",
-    "cancel_confirmed_date": null,
+    "cancel_confirmed_date": "2026-09-04",
     "refund_created": false,
     "card_last4": "2407"
   },
@@ -446,7 +446,7 @@
     "amount": 11990,
     "purchase_date": "2026-09-04",
     "status": "cancelled",
-    "cancel_confirmed_date": null,
+    "cancel_confirmed_date": "2026-09-07",
     "refund_created": false,
     "card_last4": "4654"
   },

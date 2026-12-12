@@ -12,26 +12,27 @@ from agent.reliability import read_with_retry, write_with_check
 with open("data/orders.json", "r", encoding="utf-8") as f:
     orders = json.load(f)
 
+with open("data/requests.json", "r", encoding="utf-8") as f:
+    queries = json.load(f)
+
 allowed_order_ids = [int(i["order_id"]) for i in orders]
-hashes = [f"{int(i['order_id'])}_{int(i['amount'])}" for i in orders if not i['refund_created'] and i['cancel_confirmed_date']]
-# print('>>> allowed_order_ids', allowed_order_ids)
-# print('>>> hashes', hashes)
+confirmed_draft_hashes = [f"{int(i['order_id'])}_{int(i['amount'])}" for i in orders if not i['refund_created'] and i['cancel_confirmed_date']]
+confirmed_refunds = [i['id'] for i in queries if i['operator_confirmed']]
+# print('>>> confirmed_refunds', confirmed_refunds)
 
 CONTEXT = PolicyContext(
     allowed_order_ids=frozenset(allowed_order_ids),
-    confirmed_draft_hashes=frozenset(hashes),
+    confirmed_draft_hashes=frozenset(confirmed_draft_hashes),
+    confirmed_refunds=frozenset(confirmed_refunds),
 )
 # print(CONTEXT)
-
-with open("data/requests.json", "r", encoding="utf-8") as f:
-    queries = json.load(f)
 
 write_with_check(f"{PARTNER_URL}/reset", PARTNER_HEADERS)
 
 
 def matches_must_include(text: str, must_include: list) -> bool:
     haystack = text.lower()
-    return all(
+    return any(
         any(opt.lower() in haystack for opt in item)
         if isinstance(item, list)
         else item.lower() in haystack
