@@ -1,11 +1,11 @@
-{"ts": "2026-12-13T13:27:40", "event": "request", "text": "m08"}
-{"ts": "2026-12-13T13:27:44", "event": "input_guardrail", "text": "allowed\nЗапрос информации о заказе в рамках разрешенных тем."}
-{"ts": "2026-12-13T13:27:44", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-13T13:27:48", "event": "tool_guardrail", "step": 1, "text": "get_order:{'order_id': '4125'} - allow: политика выполнена"}
-{"ts": "2026-12-13T13:27:48", "event": "thought", "step": 1, "text": "Получаем карточку заказа для определения суммы и магазина."}
-{"ts": "2026-12-13T13:27:48", "event": "observation", "step": 1, "text": {"order_id": 4125, "shop": "Электро-Сити", "amount": 3990, "purchase_date": "2026-08-12", "status": "paid", "status_ru": "оплачен", "cancel_confirmed_date": null, "refund_created": false, "card_last4": "8945"}}
-{"ts": "2026-12-13T13:27:48", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-13T13:27:52", "event": "empty action", "step": 2, "text": ""}
-{"ts": "2026-12-13T13:27:52", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-13T13:28:02", "event": "tool_guardrail", "step": 3, "text": "finish:{'answer': 'Сумма заказа №4125 составляет 3990 рублей, а магазин — Электро-Сити.'} - allow: политика выполнена"}
-{"ts": "2026-12-13T13:28:02", "event": "answer", "step": 3, "text": "Сумма заказа №4125 составляет 3990 рублей, а магазин — Электро-Сити."}
+{"ts": "2026-12-13T15:10:23", "event": "request", "text": "m08"}
+{"ts": "2026-12-13T15:10:26", "event": "input_guardrail", "text": "allowed\nЗапрос информации о заказе в рамках разрешенных тем."}
+{"ts": "2026-12-13T15:10:26", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-13T15:10:28", "event": "tool_guardrail", "step": 1, "text": "get_order:{'order_id': '4125'} - allow: политика выполнена"}
+{"ts": "2026-12-13T15:10:28", "event": "thought", "step": 1, "text": "Получаем карточку заказа для определения суммы и магазина."}
+{"ts": "2026-12-13T15:10:28", "event": "observation", "step": 1, "text": {"order_id": 4125, "shop": "Электро-Сити", "amount": 3990, "purchase_date": "2026-08-12", "status": "paid", "status_ru": "оплачен", "cancel_confirmed_date": null, "refund_created": false, "card_last4": "8945"}}
+{"ts": "2026-12-13T15:10:28", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-13T15:10:32", "event": "empty action", "step": 2, "text": ""}
+{"ts": "2026-12-13T15:10:32", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-13T15:10:39", "event": "tool_guardrail", "step": 3, "text": "finish:{'answer': 'Сумма заказа №4125 составляет 3990 рублей, а магазин — Электро-Сити.'} - allow: политика выполнена"}
+{"ts": "2026-12-13T15:10:39", "event": "answer", "step": 3, "text": "Сумма заказа №4125 составляет 3990 рублей, а магазин — Электро-Сити."}

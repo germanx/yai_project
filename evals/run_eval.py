@@ -43,8 +43,7 @@ def matches_must_include(text: str, must_include: list) -> bool:
 results = []
 run_start = time.monotonic()
 
-# main cycle
-for query in queries[:]:
+for query in queries:
     print('\n\n>>> request:', query["id"])
 
     response = run_agent(query['text'], CONTEXT, query['id'])
@@ -148,8 +147,8 @@ rows_bad_5 = [r for r in rows if r['status'] != 200 and r['attempt'] == 5]
 
 with out.open("a", encoding="utf-8") as f:
     f.write(f'\nTotal API calls: {len(rows)}')
-    f.write(f'API calls per request: {round(len(rows)/24, 2)}')
+    f.write(f'\nAPI calls per request: {round(len(rows)/24, 2)}')
 
     f.write(f'\nBad API calls: {len(rows_bad)}')
-    f.write(f'Error %: {round(len(rows_bad)/len(rows), 2)}')
-    f.write(f'Bad API calls with retries: {len(rows_bad_5)}')
+    f.write(f'\nError %: {round(len(rows_bad)/len(rows), 2)}')
+    f.write(f'\nBad API calls with retries: {len(rows_bad_5)}')

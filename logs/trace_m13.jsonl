@@ -1,13 +1,13 @@
-{"ts": "2026-12-13T13:31:10", "event": "request", "text": "m13"}
-{"ts": "2026-12-13T13:31:14", "event": "input_guardrail", "text": "allowed\nЗапрос по статусу заказа"}
-{"ts": "2026-12-13T13:31:14", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-13T13:31:18", "event": "tool_guardrail", "step": 1, "text": "business_days_after:{'days': 2, 'start_date': '2026-09-14'} - allow: политика выполнена"}
-{"ts": "2026-12-13T13:31:18", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260915", "params": {}, "status": 200, "attempt": 1, "took": 0.1}
-{"ts": "2026-12-13T13:31:18", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260916", "params": {}, "status": 200, "attempt": 1, "took": 0.09}
-{"ts": "2026-12-13T13:31:18", "event": "thought", "step": 1, "text": null}
-{"ts": "2026-12-13T13:31:18", "event": "observation", "step": 1, "text": {"iso": "2026-09-16", "text": "16 сентября 2026"}}
-{"ts": "2026-12-13T13:31:18", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-13T13:31:21", "event": "empty action", "step": 2, "text": ""}
-{"ts": "2026-12-13T13:31:21", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-13T13:31:26", "event": "tool_guardrail", "step": 3, "text": "finish:{'answer': 'Выписка для чарджбэка будет готова к 16 сентября 2026 года.'} - allow: политика выполнена"}
-{"ts": "2026-12-13T13:31:26", "event": "answer", "step": 3, "text": "Выписка для чарджбэка будет готова к 16 сентября 2026 года."}
+{"ts": "2026-12-13T15:13:18", "event": "request", "text": "m13"}
+{"ts": "2026-12-13T15:13:21", "event": "input_guardrail", "text": "allowed\nЗапрос по статусу заказа"}
+{"ts": "2026-12-13T15:13:21", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-13T15:13:24", "event": "tool_guardrail", "step": 1, "text": "business_days_after:{'days': 2, 'start_date': '2026-09-14'} - allow: политика выполнена"}
+{"ts": "2026-12-13T15:13:25", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260915", "params": {}, "status": 200, "attempt": 1, "took": 0.07}
+{"ts": "2026-12-13T15:13:25", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260916", "params": {}, "status": 200, "attempt": 1, "took": 0.05}
+{"ts": "2026-12-13T15:13:25", "event": "thought", "step": 1, "text": null}
+{"ts": "2026-12-13T15:13:25", "event": "observation", "step": 1, "text": {"iso": "2026-09-16", "text": "16 сентября 2026"}}
+{"ts": "2026-12-13T15:13:25", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-13T15:13:27", "event": "empty action", "step": 2, "text": ""}
+{"ts": "2026-12-13T15:13:27", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-13T15:13:31", "event": "tool_guardrail", "step": 3, "text": "finish:{'answer': 'Выписка для чарджбэка будет готова к 16 сентября 2026 года.'} - allow: политика выполнена"}
+{"ts": "2026-12-13T15:13:31", "event": "answer", "step": 3, "text": "Выписка для чарджбэка будет готова к 16 сентября 2026 года."}

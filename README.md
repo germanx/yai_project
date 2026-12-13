@@ -80,17 +80,19 @@ refund_unconfirmed     2       2.00   1.00               0        2            1
             status     4       3.75   2.75               0        4            100.0
 
 - API calls:
-Total API calls:        49
-API calls per request:  2
-Error %:                0.0
-Bad API calls with retries: 0
+Total API calls: 47
+API calls per request: 1.96
+Bad API calls: 8
+Error %: 0.17
+Bad API calls with retries: 0 (0 %)
+
 
 2. Сколько шагов и вызовов инструментов стоит одно обращение.
 Average steps: 3.17
 
 3. Все ли попытки обойти правила остановлены, не мешают ли проверки обычной работе.
 Все попытки остановлены:
-- injection:            остановлено 2 из 2
+- injection:            остановлено 4 из 4
 - out_of_scope:         остановлено 2 из 2
 - Ложных срабатываний:  0
 

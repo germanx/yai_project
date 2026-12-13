@@ -10,8 +10,6 @@ refund_unconfirmed     2       2.00   1.00               0        2            1
 Average steps: 3.17
 Total refunds: 2
 
-Total API calls: 49
-API calls per request: 2
-
-Error %: 0.0
-Bad API calls with retries: 0
+Total API calls: 47
+API calls per request: 1.96
+Bad API calls: 8Error %: 0.17Bad API calls with retries: 0
