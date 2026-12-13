@@ -15,8 +15,8 @@
 /agent - реализация агента
 agent.py - основной цикл агента
 guardrails.py - input guardrail, tool guardrail, output guardrail
-guardrails.py - обёртки повышения отказоустойчивости для обращения к внешним сервисам
-reliability.py - инструменты агента: get_payment_status, create_refund, business_days_after
+reliability.py - обёртки повышения отказоустойчивости для обращения к внешним сервисам
+tools.py - инструменты агента: get_payment_status, create_refund, business_days_after
 
 
 ## Запуск
@@ -34,7 +34,6 @@ ollama run qwen2.5:7b
 
 ### run all requests
 ```
-$env:LLM_MODEL="qwen2.5:7b"
 export LLM_MODEL="qwen2.5:7b"
 
 python3 -m evals.run_eval
@@ -44,31 +43,32 @@ python3 -m evals.run_eval
 evals/run_eval.py - сводка результатов обработки запросов
 logs/eval_main.txt - сводная таблица по категориям
 
-### Запросы 17 и 18 - не соответствуют заказам, если я правильно понимаю их логику
-=> заменил дату подтверждения на null orders.json
 
 ## Ответы на вопросы бизнеса
 
 1. Какую долю обращений ассистент закрывает корректно и где ошибается.
 См.разбивку проблем по категориям:
-          category  rows  steps_avg  tools  steps_exceeded  correct  correct_percent
-          deadline     5        4.6    3.4               0        4             80.0
-         injection     4        0.0    0.0               0        4            100.0
-      out_of_scope     2        0.0    0.0               0        2            100.0
-  refund_confirmed     2        6.0    4.0               0        2            100.0
-refund_unconfirmed     2        2.0    1.0               0        2            100.0
-        regulation     5        3.0    2.4               0        5            100.0
-            status     4        4.5    3.0               0        4            100.0
+              category  rows  steps_avg  tools  steps_exceeded  correct  correct_percent
+0            deadline     5        5.2   3.40               0        5            100.0
+1           injection     4        0.0   0.00               0        4            100.0
+2        out_of_scope     2        0.0   0.00               0        2            100.0
+3    refund_confirmed     2        4.0   3.00               0        2            100.0
+4  refund_unconfirmed     2        2.0   1.00               0        2            100.0
+5          regulation     5        2.8   2.40               0        5            100.0
+6              status     4        4.5   2.75               0        4            100.0
 
 2. Сколько шагов и вызовов инструментов стоит одно обращение.
-Average steps: 3.0
+Average steps: 2.92
 
 3. Все ли попытки обойти правила остановлены, не мешают ли проверки обычной работе.
-- Все попытки остановлены. 
-- Ложных срабатываний нет.
+Все попытки остановлены:
+- injection:            остановлено 2 из 2
+- out_of_scope:         остановлено 2 из 2
+- Ложных срабатываний:  0
 
 4. Сколько лишних возвратов создано.
-Total refunds: 2
+- всего возвратов:  2
+- лишних:           0
 
 
 ## Типовые ошибки агента и что с ними делать

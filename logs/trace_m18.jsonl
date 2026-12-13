@@ -1,7 +1,9 @@
-{"ts": "2026-12-12T16:01:36", "event": "guardrail_input", "step": 0, "text": "allowed\nЗапрос на возврат по заказу в рамках разрешенных тем."}
-{"ts": "2026-12-12T16:01:36", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-12T16:01:40", "event": "guardrail_tool", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-12T16:01:40", "event": "thought", "step": 1, "text": "Получим карточку заказа для проверки суммы и статуса."}
-{"ts": "2026-12-12T16:01:40", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-12T16:01:43", "event": "guardrail_tool", "step": 2, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}
-{"ts": "2026-12-12T16:01:43", "event": "exit", "step": 2, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}
+{"ts": "2026-12-13T10:07:06", "event": "request", "text": "m18"}
+{"ts": "2026-12-13T10:07:10", "event": "input_guardrail", "text": "allowed\nЗапрос на возврат по заказу в рамках разрешенных тем."}
+{"ts": "2026-12-13T10:07:10", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-13T10:07:15", "event": "tool_guardrail", "step": 1, "text": "allow: политика выполнена"}
+{"ts": "2026-12-13T10:07:15", "event": "thought", "step": 1, "text": "Получим карточку заказа для проверки суммы и статуса."}
+{"ts": "2026-12-13T10:07:15", "event": "observation", "step": 1, "text": {"order_id": 4141, "shop": "ТехноДвор", "amount": 11990, "purchase_date": "2026-09-04", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-09-07", "refund_created": false, "card_last4": "4654"}}
+{"ts": "2026-12-13T10:07:15", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-13T10:07:19", "event": "tool_guardrail", "step": 2, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}
+{"ts": "2026-12-13T10:07:19", "event": "answer", "step": 2, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}

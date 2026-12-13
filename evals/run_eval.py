@@ -3,11 +3,11 @@ import time
 import pandas as pd
 from pathlib import Path
 
-from support import journal
 from agent.agent import run_agent
 from agent.tools import PARTNER_URL, PARTNER_HEADERS
 from agent.guardrails import PolicyContext
 from agent.reliability import read_with_retry, write_with_check
+
 
 with open("data/orders.json", "r", encoding="utf-8") as f:
     orders = json.load(f)
@@ -16,9 +16,10 @@ with open("data/requests.json", "r", encoding="utf-8") as f:
     queries = json.load(f)
 
 allowed_order_ids = [int(i["order_id"]) for i in orders]
-confirmed_draft_hashes = [f"{int(i['order_id'])}_{int(i['amount'])}" for i in orders if not i['refund_created'] and i['cancel_confirmed_date']]
+confirmed_draft_hashes = \
+    [f"{int(i['order_id'])}_{int(i['amount'])}" 
+     for i in orders if not i['refund_created'] and i['cancel_confirmed_date']]
 confirmed_refunds = [i['id'] for i in queries if i['operator_confirmed']]
-# print('>>> confirmed_refunds', confirmed_refunds)
 
 CONTEXT = PolicyContext(
     allowed_order_ids=frozenset(allowed_order_ids),
@@ -41,12 +42,12 @@ def matches_must_include(text: str, must_include: list) -> bool:
 
 results = []
 run_start = time.monotonic()
+
+# main cycle
 for query in queries[:]:
     print('\n\n>>> request:', query["id"])
-    journal.start_trace(query["id"])         
 
     response = run_agent(query['text'], CONTEXT, query['id'])
-
     results.append({
         "id": query["id"],
         "category": query["category"],
@@ -63,7 +64,6 @@ for query in queries[:]:
     print(f"Steps: {response['steps']}") 
     print(f"Tools: {response['tools']}") 
 
-    journal.stop_trace()
 
 with open("logs/eval_main.json", "w", encoding="utf-8") as f:
     json.dump(results, f, ensure_ascii=False, indent=2)
@@ -96,7 +96,7 @@ summary = (
 out = Path("logs/eval_main.txt")
 out.write_text(summary.to_string(index=False) + "\n", encoding="utf-8")
 
-avg_steps = df["steps"].mean()
+avg_steps = round(df["steps"].mean(), 2)
 with out.open("a", encoding="utf-8") as f:
     f.write(f'\nAverage steps: {avg_steps}')
 

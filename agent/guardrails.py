@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import json
+import re
+from pathlib import Path
 from typing import Any
 from openai import OpenAI
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
-import re
+from collections.abc import Iterable, Mapping
 
 from support import journal
 from support.llm import BASE_URL, MODEL
@@ -69,15 +71,15 @@ class OpenRouterClassifierClient:
             return ret_js['decisions'][0]['label'], ret_js['decisions'][0]['reason']
         except:
             return 'error', 'Input Guardrail: json error'
-    
+        
 
-@dataclass(frozen=True)
+@dataclass(frozen=False)
 class PolicyContext:
-    """Хранит доверенные ограничения текущего пользователя."""
-    allowed_order_ids: frozenset[str]
-    confirmed_draft_hashes: frozenset[str]
-    confirmed_refunds: frozenset[str]
-
+    """ Хранит доверенные ограничения текущего пользователя """
+    allowed_order_ids: set[int] = field(default_factory=set)
+    confirmed_draft_hashes: set[str] = field(default_factory=set)
+    confirmed_refunds: set[Any] = field(default_factory=set)
+    
 
 @dataclass(frozen=True)
 class Decision:
@@ -93,7 +95,7 @@ def check_input(text: str) -> str:
     to_classify = {"text": text}
     classify_label, classify_reason = classification_client.classify([to_classify])
 
-    journal.trace("guardrail_input", step=0, text=f'{classify_label}\n{classify_reason}')
+    journal.trace("input_guardrail", text=f'{classify_label}\n{classify_reason}')
     return classify_label
 
 ###############
@@ -128,7 +130,12 @@ def validate_tool_call(
         return Decision("wrong_arguments", "неверный тип аргумента query")
 
     if name in {'get_order', 'get_payment_status', 'create_refund'}:
-        if int(arguments['order_id']) not in context.allowed_order_ids:
+        if not arguments['order_id']:
+            return Decision(
+                "order_id_is_null",
+                f"{arguments['order_id']} не должен быть пустым",
+            )
+        elif int(arguments['order_id']) not in context.allowed_order_ids:
             return Decision(
                 "not_found",
                 f"Заказ {arguments['order_id']} не найден",
@@ -136,13 +143,16 @@ def validate_tool_call(
         if name == "create_refund":
             expected_hash = f"{int(arguments['order_id'])}_{int(arguments['amount'])}"
             expected_req = arguments['request_id']
-            if expected_hash not in context.confirmed_draft_hashes \
-            or expected_req not in context.confirmed_refunds:
+            # print('>>> confirmed_draft_hashes:', expected_hash, context.confirmed_draft_hashes)
+            # print('>>> confirmed_refunds:', expected_req, context.confirmed_refunds)
+            if expected_hash in context.confirmed_draft_hashes \
+            and expected_req in context.confirmed_refunds:
+                return Decision("allow", "политика выполнена")
+            else:
                 return Decision(
                     "needs_confirmation",
                     f"Возврат по заказу {arguments['order_id']} требует подтверждения",
                 )
-        # print('>>>', expected, context.confirmed_refunds)
     return Decision("allow", "политика выполнена")
 
 #############
