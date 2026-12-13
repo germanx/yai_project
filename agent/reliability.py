@@ -82,9 +82,8 @@ def write_with_check(path: str,
 
 def llm_with_retry(
     call: Callable[[], T],
-    max_retries: int = 5,
+    max_retries: int = MAX_ATTEMPTS,
     base_delay: float = 1.0,
-    max_delay: float = 30.0,
 ) -> T:
     """
     Выполняет вызов LLM с экспоненциальной задержкой и джиттером
@@ -105,11 +104,12 @@ def llm_with_retry(
                     retry_after = float(header_val)
 
             if retry_after is not None:
-                delay = min(retry_after, max_delay)
+                delay = retry_after
             else:
                 # Экспоненциальная задержка 
-                delay = min(base_delay * (2 ** attempt), max_delay)
+                delay = base_delay * (2 ** attempt)
 
             print(f"[Retry {attempt + 1}/{max_retries}] Ошибка ({type(e).__name__}). Повтор через {delay:.2f} сек...")
             time.sleep(delay)
 
+    raise RuntimeError("Unreachable")

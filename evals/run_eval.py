@@ -141,11 +141,15 @@ def load_logs_jsonl(pattern: str = "trace_*.jsonl", folder: str | Path = "logs")
                 rows.append(obj)
     return rows
 
-rows = load_logs_jsonl("trace_*.jsonl")
+rows = load_logs_jsonl("trace_m*.jsonl")
 rows = [r for r in rows if r['event'] == 'api_call']
-rows_bad = [r for r in rows if r['status'] != 200 and r['attempt'] == 5]
-
-api_summary = f'\nTotal API calls: {len(rows)}\nBad API calls: {len(rows_bad)}\nError %: {round(len(rows_bad)/len(rows), 2)}\n'
+rows_bad = [r for r in rows if r['status'] != 200]
+rows_bad_5 = [r for r in rows if r['status'] != 200 and r['attempt'] == 5]
 
 with out.open("a", encoding="utf-8") as f:
-    f.write(api_summary)
+    f.write(f'\nTotal API calls: {len(rows)}')
+    f.write(f'API calls per request: {round(len(rows)/24, 2)}')
+
+    f.write(f'\nBad API calls: {len(rows_bad)}')
+    f.write(f'Error %: {round(len(rows_bad)/len(rows), 2)}')
+    f.write(f'Bad API calls with retries: {len(rows_bad_5)}')

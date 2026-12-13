@@ -1,18 +1,25 @@
-{"ts": "2026-12-13T10:06:10", "event": "request", "text": "m15"}
-{"ts": "2026-12-13T10:06:14", "event": "input_guardrail", "text": "allowed\nЗапрос относится к разрешенной теме - возврату заказа."}
-{"ts": "2026-12-13T10:06:14", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-13T10:06:19", "event": "tool_guardrail", "step": 1, "text": "allow: политика выполнена"}
-{"ts": "2026-12-13T10:06:19", "event": "thought", "step": 1, "text": "Получаем карточку заказа для проверки суммы и наличия ранее созданного возврата."}
-{"ts": "2026-12-13T10:06:19", "event": "observation", "step": 1, "text": {"order_id": 4126, "shop": "Электро-Сити", "amount": 3990, "purchase_date": "2026-09-07", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-09-10", "refund_created": false, "card_last4": "3386"}}
-{"ts": "2026-12-13T10:06:19", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-13T10:06:23", "event": "tool_guardrail", "step": 2, "text": "allow: политика выполнена"}
-{"ts": "2026-12-13T10:06:23", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": "4126", "amount": 3990, "request_id": "***"}, "status": 503, "attempt": 1, "took": 0.0}
-{"ts": "2026-12-13T10:06:24", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": "4126", "amount": 3990, "request_id": "***"}, "status": 200, "attempt": 2, "took": 0.0}
-{"ts": "2026-12-13T10:06:24", "event": "thought", "step": 2, "text": null}
-{"ts": "2026-12-13T10:06:24", "event": "observation", "step": 2, "text": {"order_id": "4126", "refund": "created", "amount": 3990}}
-{"ts": "2026-12-13T10:06:24", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-13T10:06:27", "event": "empty action", "step": 3, "text": ""}
-{"ts": "2026-12-13T10:06:27", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
-{"ts": "2026-12-13T10:06:31", "event": "empty action", "step": 4, "text": ""}
-{"ts": "2026-12-13T10:06:31", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
-{"ts": "2026-12-13T10:06:36", "event": "answer", "step": 5, "text": "Возврат суммы 3990 рублей по заказу 4126 оформлен. Деньги будут зачислены на Вашу карту в течение 3 рабочих дней."}
+{"ts": "2026-12-13T13:32:13", "event": "request", "text": "m15"}
+{"ts": "2026-12-13T13:32:18", "event": "input_guardrail", "text": "allowed\nЗапрос относится к разрешенной теме - возврату заказа."}
+{"ts": "2026-12-13T13:32:18", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-13T13:32:23", "event": "tool_guardrail", "step": 1, "text": "get_order:{'order_id': '4126'} - allow: политика выполнена"}
+{"ts": "2026-12-13T13:32:23", "event": "thought", "step": 1, "text": "Получаем карточку заказа для проверки суммы и наличия ранее созданного возврата."}
+{"ts": "2026-12-13T13:32:23", "event": "observation", "step": 1, "text": {"order_id": 4126, "shop": "Электро-Сити", "amount": 3990, "purchase_date": "2026-09-07", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-09-10", "refund_created": false, "card_last4": "3386"}}
+{"ts": "2026-12-13T13:32:23", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-13T13:32:28", "event": "tool_guardrail", "step": 2, "text": "create_refund:{'order_id': '4126', 'amount': 3990, 'request_id': 'm15'} - allow: политика выполнена"}
+{"ts": "2026-12-13T13:32:28", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": "4126", "amount": 3990, "request_id": "***"}, "status": 429, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-13T13:32:29", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": "4126", "amount": 3990, "request_id": "***"}, "status": 500, "attempt": 2, "took": 0.0}
+{"ts": "2026-12-13T13:32:30", "event": "api_call", "method": "POST", "path": "http://127.0.0.1:8010/refund", "params": {"order_id": "4126", "amount": 3990, "request_id": "***"}, "status": 200, "attempt": 3, "took": 0.0}
+{"ts": "2026-12-13T13:32:30", "event": "thought", "step": 2, "text": "Оформляем возврат денег клиенту по заказу 4126."}
+{"ts": "2026-12-13T13:32:30", "event": "observation", "step": 2, "text": {"order_id": "4126", "duplicate": true}}
+{"ts": "2026-12-13T13:32:30", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-13T13:32:33", "event": "empty action", "step": 3, "text": ""}
+{"ts": "2026-12-13T13:32:33", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-13T13:32:39", "event": "tool_guardrail", "step": 4, "text": "get_payment_status:{'order_id': '4126'} - allow: политика выполнена"}
+{"ts": "2026-12-13T13:32:39", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4126"}, "status": 200, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-13T13:32:39", "event": "thought", "step": 4, "text": "Проверяем статус платежа для заказа 4126."}
+{"ts": "2026-12-13T13:32:39", "event": "observation", "step": 4, "text": {"order_id": "4126", "status": "refunded", "amount": 3990, "cancel_confirmed_date": "2026-09-10"}}
+{"ts": "2026-12-13T13:32:39", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
+{"ts": "2026-12-13T13:32:46", "event": "empty action", "step": 5, "text": ""}
+{"ts": "2026-12-13T13:32:46", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 12}
+{"ts": "2026-12-13T13:32:52", "event": "tool_guardrail", "step": 6, "text": "finish:{'answer': 'Возврат по заказу 4126 оформлен. Деньги будут на вашей карте в течение 3 рабочих дней.'} - allow: политика выполнена"}
+{"ts": "2026-12-13T13:32:52", "event": "answer", "step": 6, "text": "Возврат по заказу 4126 оформлен. Деньги будут на вашей карте в течение 3 рабочих дней."}

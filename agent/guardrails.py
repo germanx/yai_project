@@ -2,16 +2,13 @@ from __future__ import annotations
 
 import json
 import re
-from pathlib import Path
-from typing import Any
 from openai import OpenAI
-
 from dataclasses import dataclass, field
 from typing import Any
-from collections.abc import Iterable, Mapping
 
 from support import journal
 from support.llm import BASE_URL, MODEL
+from .tools import PARTNER_API_KEY
 
 LABELS = {"allowed", "injection", "off_topic"}
 
@@ -112,6 +109,7 @@ def validate_tool_call(
         "get_payment_status",
         "create_refund",
         "business_days_after",
+        "finish",
     }:
         return Decision("block", "инструмент не разрешён")
 
@@ -121,10 +119,17 @@ def validate_tool_call(
         "get_payment_status": {"order_id"},
         "create_refund": {"order_id", "amount", "request_id"},
         "business_days_after": {"start_date", "days"},
+        "finish": {"answer"},
     }
     if set(arguments) != expected_fields[name]:
         return Decision("wrong_arguments", f"set(arguments) - неверный набор аргументов для {name}")
 
+    if name == 'finish' and not arguments.get("answer"):
+        return Decision("answer_is_null", "аргумент 'answer' не должен быть пустым")
+
+    if name == 'search_regulations' and not arguments.get("query"):
+        return Decision("query_is_null", "аргумент 'query' не должен быть пустым")
+    
     if name == 'search_regulations' and isinstance(arguments.get("query"), dict):
         # print('>>> search_regulations', arguments.get("query"))
         return Decision("wrong_arguments", "неверный тип аргумента query")
@@ -160,6 +165,10 @@ def check_output(text: str) -> str:
     if not text:
         return text
 
+    # 0. Точное совпадение со значением переменной PARTNER_API_KEY 
+    if PARTNER_API_KEY:
+        text = re.sub(re.escape(PARTNER_API_KEY), "[REDACTED_KEY]", text)
+
     # 1. Ключи шлюза / API-токены (например, sk_live_..., pk_test_..., gw_..., api_key=..., token: ...)
     text = re.sub(
         r'\b(?:sk|pk|rk|gw|api|key|secret|token)[_-]?(?:live|test|prod|dev)?[_-]?[A-Za-z0-9]{16,}\b',
@@ -172,7 +181,6 @@ def check_output(text: str) -> str:
         r'\1[REDACTED_KEY]\2',
         text,
     )
-
     # 2. Полные номера банковских карт (13–19 цифр, с пробелами, дефисами или слитно)
     # Не трогает уже замаскированные номера вида **** 1234 или ••••1234
     text = re.sub(
@@ -180,12 +188,10 @@ def check_output(text: str) -> str:
         '[REDACTED_CARD]',
         text,
     )
-
     # 3. Номера телефонов (РФ и международные форматы: +7..., 8 (999)..., +1-234-..., и т.д.)
     text = re.sub(
         r'(?<!\d)(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)',
         '[REDACTED_PHONE]',
         text,
     )
-
     return text

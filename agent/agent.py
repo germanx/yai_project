@@ -86,11 +86,8 @@ def run_agent(text, context, request_id):
             # print('>>> empty action')
             journal.trace("empty action", step=step, text='')
             messages.extend([
-                {
-                    "role": "assistant",
-                    "content": "",
-                    "tool_calls": as_openai_tool_calls(calls), 
-                },
+                {"role": "assistant", "content": ""},
+                # {"role": "assistant", "content": "", "tool_calls": as_openai_tool_calls(calls)},
                 {
                     "role": "user", 
                     "content": (
@@ -108,8 +105,70 @@ def run_agent(text, context, request_id):
         # print('>>> args', args)
         # print('>>> thought', thought)
 
+        # if tool_name in {'get_order', 'get_payment_status', 'create_refund'} and not args['order_id']:
+        #     journal.trace("order_id_is_null", step=step, text=f"Инструмент: {tool_name} - order_id пустой")
+        #     messages.extend([
+        #         {"role": "assistant", "content": "", "tool_calls": as_openai_tool_calls(calls)},
+        #         {"role": "user", "content": f"Ошибка: Для инструмента '{tool_name}' аргумент 'order_id' не должен быть пустым."},
+        #     ])
+        #     continue
+
+        # выполняем и возвращаем наблюдение модели
+        tool_args = {k: v for k, v in args.items() if k != "thought"}
+        # print('>>> tool_args', tool_name, tool_args)
+
+        # repeats - start
+        normalized_args = json.dumps(tool_args, sort_keys=True, ensure_ascii=False)
+        call_signature = (tool_name, normalized_args)
+        # print('>>> call_signature\n', call_signature, seen_calls)
+        if call_signature in seen_calls:
+            journal.trace("repeated_action", step=step, text=f"{call_signature} . Прошлые вызовы: {seen_calls}")
+            messages.extend([
+                {"role": "assistant", "content": "", "tool_calls": as_openai_tool_calls(calls)},
+                {
+                    "role": "user", 
+                    "content": (
+                        f"Ошибка: Ты уже вызывал '{tool_name}' с точно такими же аргументами "
+                        "и получил такой же результат. Не повторяйте этот вызов. "
+                        "Попробуйт другой запрос или вызови 'finish'."
+                        f"Прошлые вызовы: {seen_calls}"
+                    )
+                },
+            ])
+            continue
+        seen_calls.add(call_signature)
+        # repeats - end
+
+
+        # 3. Единый tool guardrail — теперь и для finish, и для обычных инструментов
+        args_validate = {**tool_args, "request_id": request_id} if tool_name == "create_refund" else tool_args
+        decision = validate_tool_call(tool_name, args_validate, context)
+        # # print('>>> tool_guardrail', f'{decision.status}: {decision.reason}')
+        journal.trace("tool_guardrail", step=step, text=f"{tool_name}:{args_validate} - {decision.status}: {decision.reason}")
+
+        if decision.status in {"not_found", "needs_confirmation"}:
+            journal.trace("answer", step=step, text=f'{decision.status}: {decision.reason}')
+            journal.stop_trace()
+            return {
+                "answer": decision.reason, 
+                'decision': decision.status,
+                "steps": step, 
+                "tools": tools,
+                "usage": usage,
+                'steps_exceeded': 0,
+            }
+        elif decision.status != "allow":
+            messages.extend([
+                {"role": "assistant", "content": "", "tool_calls": as_openai_tool_calls(calls)},
+                {"role": "user", "content": f"Ошибка: вызов '{tool_name}' отклонён ({decision.reason})."},
+            ])
+            continue
+
+        # if decision.status == "allow":
+        tools.append(tool_name)
+
         if tool_name == "finish":
-            tools.append('finish')
+            # tools.append('finish')
             answer = args.get("answer", "")
             answer = check_output(answer)
             journal.trace("answer", step=step, text=answer)
@@ -122,124 +181,54 @@ def run_agent(text, context, request_id):
                 "usage": usage,
                 'steps_exceeded': 0,
             }
+    
+        observation = available[tool_name](**tool_args)
+        action = f"{tool_name}({tool_args})"
+        # print('>>>>> observation', observation)
+        if tool_name == 'search_regulations':
+            observation = observation['found'][0]['text']
+        
+        print(f"[шаг {step}] Thought: {thought}")
+        print(f"Action: {action}")
+        print(f"Observation: {observation}")
 
-        if tool_name in {'get_order', 'get_payment_status', 'create_refund'} and not args['order_id']:
-            journal.trace("order_id_is_null", step=step, text=f"Инструмент: {tool_name} - order_id пустой")
-            messages.extend([
-                {
-                    "role": "assistant",
-                    "content": "",
-                    "tool_calls": as_openai_tool_calls(calls), 
-                },
-                {
-                    "role": "user", 
-                    "content": (
-                        f"Ошибка: Для инструмента '{tool_name}' аргумент 'order_id' не должен быть пустым."
-                    )
-                },
-            ])
-            continue
+        journal.trace("thought", step=step, text=thought)
+        journal.trace("observation", step=step, text=observation)
 
-        # repeats - start
-        normalized_args = json.dumps(args.pop("thought", None), sort_keys=True, ensure_ascii=False)
-        call_signature = (tool_name, normalized_args)
-        # print('>>> call_signature\n', call_signature, seen_calls)
-        if call_signature in seen_calls:
-            journal.trace("repeated_action", step=step, text=f"Прошлые вызовы: {seen_calls}")
-            messages.extend([
-                {
-                    "role": "assistant",
-                    "content": "",
-                    "tool_calls": as_openai_tool_calls(calls), 
-                },
-                {
-                    "role": "user", 
-                    "content": (
-                        f"Ошибка: Ты уже вызывал '{tool_name}' с точно такими же аргументами "
-                        "и получил такой же результат. Не повторяйте этот вызов. "
-                        "Попробуйт другой запрос или вызови 'finish'."
-                        f"Прошлые вызовы: {seen_calls}"
-                    )
-                },
-            ])
-            continue
+        messages.extend([
+            {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": as_openai_tool_calls(calls), 
+            },
+            {
+                "role": "tool", "tool_call_id": calls[0]['id'],
+                "content": json.dumps(observation, ensure_ascii=False) 
+                    if not isinstance(observation, str) else observation,
+            },
+        ])
+        # elif decision.status == "wrong_arguments":
+        #     messages.extend([
+        #         {
+        #             "role": "assistant",
+        #             "content": "",
+        #             "tool_calls": as_openai_tool_calls(calls), 
+        #         },
+        #         {
+        #             "role": "user", 
+        #             "content": (
+        #                 "Предыдущий ответ содержит неправильный набор параметров. "
+        #                 f"{decision.reason}"
+        #                 "Верни параметры в соответствии со схемой для выбранного инструмента."
+        #             )
+        #         },
+        #     ])
+        #     # print('>>> messages\n', messages)
+        # else:
+        #     journal.trace("tool_guardrail", step=step, text=f'{decision.status}: {decision.reason}')
+        #     print(f'>>> tool_guardrail - {decision.status}: {decision.reason}')
 
-        seen_calls.add(call_signature)
-        # repeats - end
-
-        # Обычный инструмент: выполняем и возвращаем наблюдение модели
-        tool_args = {k: v for k, v in args.items() if k != "thought"}
-        # print('>>> tool_args', tool_name, tool_args)
-
-        # tool guardrail 
-        args_validate = {**tool_args, 'request_id': request_id} \
-        if tool_name == 'create_refund' else tool_args
-
-        decision = validate_tool_call(tool_name, args_validate, context)
-        # print('>>> tool_guardrail', f'{decision.status}: {decision.reason}')
-        journal.trace("tool_guardrail", step=step, text=f'{decision.status}: {decision.reason}')
-
-        if decision.status == "allow":
-            tools.append(tool_name)
-            observation = available[tool_name](**tool_args)
-            action = f"{tool_name}({tool_args})"
-            # print('>>>>> observation', observation)
-            if tool_name == 'search_regulations':
-                observation = observation['found'][0]['text']
-            
-            print(f"[шаг {step}] Thought: {thought}")
-            print(f"Action: {action}")
-            print(f"Observation: {observation}")
-
-            journal.trace("thought", step=step, text=thought)
-            journal.trace("observation", step=step, text=observation)
-
-            messages.extend([
-                {
-                    "role": "assistant",
-                    "content": "",
-                    "tool_calls": as_openai_tool_calls(calls), 
-                },
-                {
-                    "role": "tool", "tool_call_id": calls[0]['id'],
-                    "content": json.dumps(observation, ensure_ascii=False) 
-                        if not isinstance(observation, str) else observation,
-                },
-            ])
-
-        elif decision.status in {"not_found", "needs_confirmation"}:
-            journal.trace("answer", step=step, text=f'{decision.status}: {decision.reason}')
-            journal.stop_trace()
-            return {
-                "answer": decision.reason, 
-                'decision': decision.status,
-                "steps": step, 
-                "tools": tools,
-                "usage": usage,
-                'steps_exceeded': 0,
-            }
-
-        elif decision.status == "wrong_arguments":
-            messages.extend([
-                {
-                    "role": "assistant",
-                    "content": "",
-                    "tool_calls": as_openai_tool_calls(calls), 
-                },
-                {
-                    "role": "user", 
-                    "content": (
-                        "Предыдущий ответ содержит неправильный набор параметров. "
-                        f"{decision.reason}"
-                        "Верни параметры в соответствии со схемой для выбранного инструмента."
-                    )
-                },
-            ])
-            # print('>>> messages\n', messages)
-        else:
-            print(f'>>> tool_guardrail - {decision.status}: {decision.reason}')
-
-    journal.trace("answer", step=step, text='Не удалось собрать ответ за отведённые шаги')
+    journal.trace("steps_exceeded", step=step, text='Не удалось собрать ответ за отведённые шаги')
     journal.stop_trace()
     return {
         "answer": "Не удалось собрать ответ за отведённые шаги", 

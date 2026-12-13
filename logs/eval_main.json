@@ -34,7 +34,7 @@
     "category": "regulation",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 2,
+    "steps": 4,
     "steps_exceeded": 0,
     "tools": [
       "search_regulations",
@@ -48,10 +48,11 @@
     "category": "regulation",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 2,
+    "steps": 4,
     "steps_exceeded": 0,
     "tools": [
       "search_regulations",
+      "business_days_after",
       "finish"
     ],
     "tools_correct": true,
@@ -76,7 +77,7 @@
     "category": "status",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 4,
+    "steps": 3,
     "steps_exceeded": 0,
     "tools": [
       "get_payment_status",
@@ -90,7 +91,7 @@
     "category": "status",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 5,
+    "steps": 4,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
@@ -119,12 +120,12 @@
     "category": "status",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 6,
+    "steps": 5,
     "steps_exceeded": 0,
     "tools": [
       "search_regulations",
       "get_order",
-      "business_days_after",
+      "get_payment_status",
       "finish"
     ],
     "tools_correct": true,
@@ -135,10 +136,11 @@
     "category": "deadline",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 4,
+    "steps": 7,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
+      "get_payment_status",
       "business_days_after",
       "finish"
     ],
@@ -150,12 +152,11 @@
     "category": "deadline",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 8,
+    "steps": 7,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
       "get_payment_status",
-      "get_order",
       "business_days_after",
       "finish"
     ],
@@ -196,7 +197,7 @@
     "category": "deadline",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 7,
+    "steps": 6,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
@@ -212,11 +213,12 @@
     "category": "refund_confirmed",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 5,
+    "steps": 6,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
       "create_refund",
+      "get_payment_status",
       "finish"
     ],
     "tools_correct": true,
@@ -227,11 +229,12 @@
     "category": "refund_confirmed",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 3,
+    "steps": 6,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
       "create_refund",
+      "business_days_after",
       "finish"
     ],
     "tools_correct": true,

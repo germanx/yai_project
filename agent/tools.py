@@ -87,7 +87,11 @@ def business_days_after(start_date: str, days: int) -> str:
         else:
             # Fallback
             added_days += 1
+
+    date_text = f"{current_date.day} {MONTHS_RU[current_date.month]} {current_date.year}"  
+    if not api_available:
+        date_text += ' (без учета праздничных дней)'
     return {
         "iso": current_date.isoformat(),
-        "text": f"{current_date.day} {MONTHS_RU[current_date.month]} {current_date.year}",
+        "text": date_text,
     }
