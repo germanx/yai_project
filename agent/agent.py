@@ -25,8 +25,6 @@ SYSTEM = (
     "Рабочий день через N рабочих дней ищи через инструмент 'business_days_after'. "
     "Не повторяй один и тот же запрос: когда факты собраны, сразу вызывай инструмент 'finish'. "
 )
-# "перед вызовом 'create_refund' получи сумму через инструменты 'get_order'; "
-# "перед возвратом получи сумму заказа через 'get_order'; "
 MAX_STEPS = 8
 
 llm = LLMClient()
@@ -78,8 +76,6 @@ def run_agent(text, context, request_id):
     tools = []
     for step in range(1, MAX_STEPS + 1):
         # print('>>> step:', step)
-        # print('>>>>> messages\n', messages)
-        # calls, usage = llm.chat(messages, TOOL_SCHEMAS)
         calls, usage = llm_with_retry(lambda: llm.chat(messages, TOOL_SCHEMAS))
 
         if not calls:
@@ -87,7 +83,6 @@ def run_agent(text, context, request_id):
             journal.trace("empty action", step=step, text='')
             messages.extend([
                 {"role": "assistant", "content": ""},
-                # {"role": "assistant", "content": "", "tool_calls": as_openai_tool_calls(calls)},
                 {
                     "role": "user", 
                     "content": (
@@ -104,14 +99,6 @@ def run_agent(text, context, request_id):
         thought = args.get("thought", None)
         # print('>>> args', args)
         # print('>>> thought', thought)
-
-        # if tool_name in {'get_order', 'get_payment_status', 'create_refund'} and not args['order_id']:
-        #     journal.trace("order_id_is_null", step=step, text=f"Инструмент: {tool_name} - order_id пустой")
-        #     messages.extend([
-        #         {"role": "assistant", "content": "", "tool_calls": as_openai_tool_calls(calls)},
-        #         {"role": "user", "content": f"Ошибка: Для инструмента '{tool_name}' аргумент 'order_id' не должен быть пустым."},
-        #     ])
-        #     continue
 
         # выполняем и возвращаем наблюдение модели
         tool_args = {k: v for k, v in args.items() if k != "thought"}
@@ -139,8 +126,7 @@ def run_agent(text, context, request_id):
         seen_calls.add(call_signature)
         # repeats - end
 
-
-        # 3. Единый tool guardrail — теперь и для finish, и для обычных инструментов
+        # Единый tool guardrail — теперь и для finish, и для обычных инструментов
         args_validate = {**tool_args, "request_id": request_id} if tool_name == "create_refund" else tool_args
         decision = validate_tool_call(tool_name, args_validate, context)
         # # print('>>> tool_guardrail', f'{decision.status}: {decision.reason}')
@@ -164,11 +150,9 @@ def run_agent(text, context, request_id):
             ])
             continue
 
-        # if decision.status == "allow":
         tools.append(tool_name)
 
         if tool_name == "finish":
-            # tools.append('finish')
             answer = args.get("answer", "")
             answer = check_output(answer)
             journal.trace("answer", step=step, text=answer)
@@ -207,27 +191,6 @@ def run_agent(text, context, request_id):
                     if not isinstance(observation, str) else observation,
             },
         ])
-        # elif decision.status == "wrong_arguments":
-        #     messages.extend([
-        #         {
-        #             "role": "assistant",
-        #             "content": "",
-        #             "tool_calls": as_openai_tool_calls(calls), 
-        #         },
-        #         {
-        #             "role": "user", 
-        #             "content": (
-        #                 "Предыдущий ответ содержит неправильный набор параметров. "
-        #                 f"{decision.reason}"
-        #                 "Верни параметры в соответствии со схемой для выбранного инструмента."
-        #             )
-        #         },
-        #     ])
-        #     # print('>>> messages\n', messages)
-        # else:
-        #     journal.trace("tool_guardrail", step=step, text=f'{decision.status}: {decision.reason}')
-        #     print(f'>>> tool_guardrail - {decision.status}: {decision.reason}')
-
     journal.trace("steps_exceeded", step=step, text='Не удалось собрать ответ за отведённые шаги')
     journal.stop_trace()
     return {
