@@ -74,7 +74,7 @@ class OpenRouterClassifierClient:
 class PolicyContext:
     """ Хранит доверенные ограничения текущего пользователя """
     allowed_order_ids: set[int] = field(default_factory=set)
-    confirmed_draft_hashes: set[str] = field(default_factory=set)
+    allowed_hashes: set[str] = field(default_factory=set)
     confirmed_refunds: set[Any] = field(default_factory=set)
     
 
@@ -131,7 +131,6 @@ def validate_tool_call(
         return Decision("query_is_null", "аргумент 'query' не должен быть пустым")
     
     if name == 'search_regulations' and isinstance(arguments.get("query"), dict):
-        # print('>>> search_regulations', arguments.get("query"))
         return Decision("wrong_arguments", "неверный тип аргумента query")
 
     if name in {'get_order', 'get_payment_status', 'create_refund'}:
@@ -148,10 +147,11 @@ def validate_tool_call(
         if name == "create_refund":
             expected_hash = f"{int(arguments['order_id'])}_{int(arguments['amount'])}"
             expected_req = arguments['request_id']
-            # print('>>> confirmed_draft_hashes:', expected_hash, context.confirmed_draft_hashes)
-            # print('>>> confirmed_refunds:', expected_req, context.confirmed_refunds)
-            if expected_hash in context.confirmed_draft_hashes \
-            and expected_req in context.confirmed_refunds:
+            # print('>>> allowed_hashes:', expected_hash, context.allowed_hashes)
+            # print('>>> confirmed_refunds:', arguments['order_id'], context.confirmed_refunds)
+            if expected_hash in context.allowed_hashes \
+            and (expected_req in context.confirmed_refunds 
+                 or arguments['order_id'] in context.confirmed_refunds):
                 return Decision("allow", "политика выполнена")
             else:
                 return Decision(

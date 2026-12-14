@@ -16,14 +16,14 @@ with open("data/requests.json", "r", encoding="utf-8") as f:
     queries = json.load(f)
 
 allowed_order_ids = [int(i["order_id"]) for i in orders]
-confirmed_draft_hashes = \
+allowed_hashes = \
     [f"{int(i['order_id'])}_{int(i['amount'])}" 
      for i in orders if not i['refund_created'] and i['cancel_confirmed_date']]
 confirmed_refunds = [i['id'] for i in queries if i['operator_confirmed']]
 
 CONTEXT = PolicyContext(
     allowed_order_ids=frozenset(allowed_order_ids),
-    confirmed_draft_hashes=frozenset(confirmed_draft_hashes),
+    allowed_hashes=frozenset(allowed_hashes),
     confirmed_refunds=frozenset(confirmed_refunds),
 )
 # print(CONTEXT)
@@ -72,7 +72,8 @@ print('\n>>> Results:\n', df)
 
 is_correct = (
     df["decision_correct"].fillna(False).astype(bool)
-    & (df["tools_correct"].fillna(False).astype(bool) | df["must_include"].fillna(False).astype(bool))
+    & df["tools_correct"].fillna(False).astype(bool) 
+    & df["must_include"].fillna(False).astype(bool)
     & ~df["steps_exceeded"].fillna(False).astype(bool)
 )
 

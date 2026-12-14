@@ -91,11 +91,13 @@
     "category": "status",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 4,
+    "steps": 7,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
       "get_payment_status",
+      "search_regulations",
+      "business_days_after",
       "finish"
     ],
     "tools_correct": true,
@@ -229,11 +231,12 @@
     "category": "refund_confirmed",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 6,
+    "steps": 7,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
       "create_refund",
+      "get_payment_status",
       "business_days_after",
       "finish"
     ],

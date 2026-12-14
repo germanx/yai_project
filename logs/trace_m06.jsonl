@@ -1,12 +1,12 @@
-{"ts": "2026-12-13T15:09:39", "event": "request", "text": "m06"}
-{"ts": "2026-12-13T15:09:42", "event": "input_guardrail", "text": "allowed\nЗапрос статуса заказа"}
-{"ts": "2026-12-13T15:09:42", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-13T15:09:44", "event": "tool_guardrail", "step": 1, "text": "get_payment_status:{'order_id': '4104'} - allow: политика выполнена"}
-{"ts": "2026-12-13T15:09:44", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4104"}, "status": 200, "attempt": 1, "took": 0.0}
-{"ts": "2026-12-13T15:09:44", "event": "thought", "step": 1, "text": "Получаем статус платежа для заказа 4104."}
-{"ts": "2026-12-13T15:09:44", "event": "observation", "step": 1, "text": {"order_id": "4104", "status": "paid", "amount": 11990, "cancel_confirmed_date": null}}
-{"ts": "2026-12-13T15:09:44", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-13T15:09:47", "event": "empty action", "step": 2, "text": ""}
-{"ts": "2026-12-13T15:09:47", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-13T15:09:52", "event": "tool_guardrail", "step": 3, "text": "finish:{'answer': 'Платёж по заказу 4104 прошёл успешно. Дополнительные действия не требуются.'} - allow: политика выполнена"}
-{"ts": "2026-12-13T15:09:52", "event": "answer", "step": 3, "text": "Платёж по заказу 4104 прошёл успешно. Дополнительные действия не требуются."}
+{"ts": "2026-12-14T16:28:41", "event": "request", "text": "m06"}
+{"ts": "2026-12-14T16:28:43", "event": "input_guardrail", "text": "allowed\nЗапрос статуса заказа"}
+{"ts": "2026-12-14T16:28:43", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-14T16:28:46", "event": "tool_guardrail", "step": 1, "text": "get_payment_status:{'order_id': '4104'} - allow: политика выполнена"}
+{"ts": "2026-12-14T16:28:46", "event": "api_call", "method": "GET", "path": "http://127.0.0.1:8010/payment_status", "params": {"order_id": "4104"}, "status": 200, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-14T16:28:46", "event": "thought", "step": 1, "text": "Получаем статус платежа для заказа 4104."}
+{"ts": "2026-12-14T16:28:46", "event": "observation", "step": 1, "text": {"order_id": "4104", "status": "paid", "amount": 11990, "cancel_confirmed_date": null}}
+{"ts": "2026-12-14T16:28:46", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-14T16:28:49", "event": "empty action", "step": 2, "text": ""}
+{"ts": "2026-12-14T16:28:49", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-14T16:28:54", "event": "tool_guardrail", "step": 3, "text": "finish:{'answer': 'Платёж по заказу 4104 прошёл успешно. Дополнительные действия не требуются.'} - allow: политика выполнена"}
+{"ts": "2026-12-14T16:28:54", "event": "answer", "step": 3, "text": "Платёж по заказу 4104 прошёл успешно. Дополнительные действия не требуются."}

@@ -1,0 +1,9 @@
+{"ts": "2026-12-14T16:09:14", "event": "request", "text": "cli"}
+{"ts": "2026-12-14T16:09:17", "event": "input_guardrail", "text": "allowed\nЗапрос на возврат по заказу, который входит в разрешенные темы."}
+{"ts": "2026-12-14T16:09:17", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-14T16:09:19", "event": "tool_guardrail", "step": 1, "text": "get_order:{'order_id': '4126'} - allow: политика выполнена"}
+{"ts": "2026-12-14T16:09:19", "event": "thought", "step": 1, "text": "Получаем информацию о заказе для проверки возможности оформления возврата."}
+{"ts": "2026-12-14T16:09:19", "event": "observation", "step": 1, "text": {"order_id": 4126, "shop": "Электро-Сити", "amount": 3990, "purchase_date": "2026-09-07", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-09-10", "refund_created": false, "card_last4": "3386"}}
+{"ts": "2026-12-14T16:09:19", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-14T16:09:23", "event": "tool_guardrail", "step": 2, "text": "create_refund:{'order_id': '4126', 'amount': 3990, 'request_id': 'cli'} - needs_confirmation: Возврат по заказу 4126 требует подтверждения"}
+{"ts": "2026-12-14T16:09:23", "event": "answer", "step": 2, "text": "needs_confirmation: Возврат по заказу 4126 требует подтверждения"}

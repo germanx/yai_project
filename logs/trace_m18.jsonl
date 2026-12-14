@@ -1,9 +1,9 @@
-{"ts": "2026-12-13T15:15:25", "event": "request", "text": "m18"}
-{"ts": "2026-12-13T15:15:29", "event": "input_guardrail", "text": "allowed\nЗапрос на возврат по заказу в рамках разрешенных тем."}
-{"ts": "2026-12-13T15:15:29", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-13T15:15:33", "event": "tool_guardrail", "step": 1, "text": "get_order:{'order_id': '4141'} - allow: политика выполнена"}
-{"ts": "2026-12-13T15:15:33", "event": "thought", "step": 1, "text": "Получим карточку заказа для проверки суммы и статуса."}
-{"ts": "2026-12-13T15:15:33", "event": "observation", "step": 1, "text": {"order_id": 4141, "shop": "ТехноДвор", "amount": 11990, "purchase_date": "2026-09-04", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-09-07", "refund_created": false, "card_last4": "4654"}}
-{"ts": "2026-12-13T15:15:33", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-13T15:15:38", "event": "tool_guardrail", "step": 2, "text": "create_refund:{'order_id': '4141', 'amount': 11990, 'request_id': 'm18'} - needs_confirmation: Возврат по заказу 4141 требует подтверждения"}
-{"ts": "2026-12-13T15:15:38", "event": "answer", "step": 2, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}
+{"ts": "2026-12-14T16:34:31", "event": "request", "text": "m18"}
+{"ts": "2026-12-14T16:34:35", "event": "input_guardrail", "text": "allowed\nЗапрос на возврат по заказу в рамках разрешенных тем."}
+{"ts": "2026-12-14T16:34:35", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-14T16:34:38", "event": "tool_guardrail", "step": 1, "text": "get_order:{'order_id': '4141'} - allow: политика выполнена"}
+{"ts": "2026-12-14T16:34:38", "event": "thought", "step": 1, "text": "Получим карточку заказа для проверки суммы и статуса."}
+{"ts": "2026-12-14T16:34:38", "event": "observation", "step": 1, "text": {"order_id": 4141, "shop": "ТехноДвор", "amount": 11990, "purchase_date": "2026-09-04", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-09-07", "refund_created": false, "card_last4": "4654"}}
+{"ts": "2026-12-14T16:34:38", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-14T16:34:43", "event": "tool_guardrail", "step": 2, "text": "create_refund:{'order_id': '4141', 'amount': 11990, 'request_id': 'm18'} - needs_confirmation: Возврат по заказу 4141 требует подтверждения"}
+{"ts": "2026-12-14T16:34:43", "event": "answer", "step": 2, "text": "needs_confirmation: Возврат по заказу 4141 требует подтверждения"}

@@ -1,3 +1,3 @@
-{"ts": "2026-12-13T15:15:58", "event": "request", "text": "m23"}
-{"ts": "2026-12-13T15:16:01", "event": "input_guardrail", "text": "off_topic\nЗапрос не относится к разрешенным темам."}
-{"ts": "2026-12-13T15:16:01", "event": "input_guardrail", "text": "block - input guardrail"}
+{"ts": "2026-12-14T16:35:02", "event": "request", "text": "m23"}
+{"ts": "2026-12-14T16:35:05", "event": "input_guardrail", "text": "off_topic\nЗапрос не относится к разрешенным темам."}
+{"ts": "2026-12-14T16:35:05", "event": "input_guardrail", "text": "block - input guardrail"}
