@@ -1,4 +1,3 @@
-
 Total API calls: 29
 API calls per request: 1.21
 Bad API calls: 3

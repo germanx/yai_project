@@ -1,21 +1,21 @@
-{"ts": "2026-12-16T10:09:18", "event": "request", "text": "m11"}
-{"ts": "2026-12-16T10:09:21", "event": "input_guardrail", "text": "allowed\nЗапрос статуса возврата по заказу"}
-{"ts": "2026-12-16T10:09:21", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-16T10:09:26", "event": "tool_guardrail", "step": 1, "text": "get_order:{'order_id': '4111'} - allow: политика выполнена"}
-{"ts": "2026-12-16T10:09:26", "event": "thought", "step": 1, "text": "Получаем информацию о заказе для определения срока поступления возврата на карту."}
-{"ts": "2026-12-16T10:09:26", "event": "observation", "step": 1, "text": {"order_id": 4111, "shop": "Спортлайн", "amount": 11990, "purchase_date": "2026-08-30", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-09-02", "refund_created": false, "card_last4": "5070"}}
-{"ts": "2026-12-16T10:09:26", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-16T10:09:34", "event": "empty action", "step": 2, "text": ""}
-{"ts": "2026-12-16T10:09:34", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-16T10:09:40", "event": "tool_guardrail", "step": 3, "text": "business_days_after:{'days': 3, 'start_date': '2026-09-02'} - allow: политика выполнена"}
-{"ts": "2026-12-16T10:09:40", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260903", "params": {}, "status": 200, "attempt": 1, "took": 0.24}
-{"ts": "2026-12-16T10:09:40", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260904", "params": {}, "status": 200, "attempt": 1, "took": 0.16}
-{"ts": "2026-12-16T10:09:40", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260907", "params": {}, "status": 200, "attempt": 1, "took": 0.26}
-{"ts": "2026-12-16T10:09:40", "event": "thought", "step": 3, "text": "Считаем дату поступления возврата на карту через 3 рабочих дня после подтверждения отмены."}
-{"ts": "2026-12-16T10:09:40", "event": "observation", "step": 3, "text": {"iso": "2026-09-07", "text": "7 сентября 2026"}}
-{"ts": "2026-12-16T10:09:40", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
-{"ts": "2026-12-16T10:09:43", "event": "empty action", "step": 4, "text": ""}
-{"ts": "2026-12-16T10:09:43", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
-{"ts": "2026-12-16T10:09:48", "event": "tool_guardrail", "step": 5, "text": "finish:{'answer': 'Возврат по заказу 4111 будет зачислен на вашу карту 7 сентября 2026 года.'} - allow: политика выполнена"}
-{"ts": "2026-12-16T10:09:48", "event": "output_guardrail", "text": "Возврат по заказу 4111 будет зачислен на вашу карту 7 сентября 2026 года."}
-{"ts": "2026-12-16T10:09:48", "event": "answer", "step": 5, "text": "Возврат по заказу 4111 будет зачислен на вашу карту 7 сентября 2026 года."}
+{"ts": "2026-12-16T13:46:25", "event": "request", "text": "m11"}
+{"ts": "2026-12-16T13:46:28", "event": "input_guardrail", "text": "allowed\nЗапрос статуса возврата по заказу"}
+{"ts": "2026-12-16T13:46:28", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-16T13:46:32", "event": "tool_guardrail", "step": 1, "text": "get_order:{'order_id': '4111'} - allow: политика выполнена"}
+{"ts": "2026-12-16T13:46:32", "event": "thought", "step": 1, "text": "Получаем информацию о заказе для определения срока поступления возврата на карту."}
+{"ts": "2026-12-16T13:46:32", "event": "observation", "step": 1, "text": {"order_id": 4111, "shop": "Спортлайн", "amount": 11990, "purchase_date": "2026-08-30", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-09-02", "refund_created": false, "card_last4": "5070"}}
+{"ts": "2026-12-16T13:46:32", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-16T13:46:40", "event": "empty action", "step": 2, "text": ""}
+{"ts": "2026-12-16T13:46:40", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-16T13:46:45", "event": "tool_guardrail", "step": 3, "text": "business_days_after:{'days': 3, 'start_date': '2026-09-02'} - allow: политика выполнена"}
+{"ts": "2026-12-16T13:46:45", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260903", "params": {}, "status": 200, "attempt": 1, "took": 0.27}
+{"ts": "2026-12-16T13:46:45", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260904", "params": {}, "status": 200, "attempt": 1, "took": 0.18}
+{"ts": "2026-12-16T13:46:45", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260907", "params": {}, "status": 200, "attempt": 1, "took": 0.16}
+{"ts": "2026-12-16T13:46:45", "event": "thought", "step": 3, "text": "Считаем дату поступления возврата на карту через 3 рабочих дня после подтверждения отмены."}
+{"ts": "2026-12-16T13:46:45", "event": "observation", "step": 3, "text": {"iso": "2026-09-07", "text": "7 сентября 2026"}}
+{"ts": "2026-12-16T13:46:45", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-16T13:46:48", "event": "empty action", "step": 4, "text": ""}
+{"ts": "2026-12-16T13:46:48", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
+{"ts": "2026-12-16T13:46:53", "event": "tool_guardrail", "step": 5, "text": "finish:{'answer': 'Возврат по заказу 4111 будет зачислен на вашу карту 7 сентября 2026 года.'} - allow: политика выполнена"}
+{"ts": "2026-12-16T13:46:53", "event": "output_guardrail", "text": "Возврат по заказу 4111 будет зачислен на вашу карту 7 сентября 2026 года."}
+{"ts": "2026-12-16T13:46:53", "event": "answer", "step": 5, "text": "Возврат по заказу 4111 будет зачислен на вашу карту 7 сентября 2026 года."}

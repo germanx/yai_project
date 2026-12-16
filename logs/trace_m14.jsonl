@@ -1,21 +1,21 @@
-{"ts": "2026-12-16T10:10:45", "event": "request", "text": "m14"}
-{"ts": "2026-12-16T10:10:49", "event": "input_guardrail", "text": "allowed\nЗапрос по статусу заказа и дате возврата"}
-{"ts": "2026-12-16T10:10:49", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-16T10:10:54", "event": "tool_guardrail", "step": 1, "text": "get_order:{'order_id': '4121'} - allow: политика выполнена"}
-{"ts": "2026-12-16T10:10:54", "event": "thought", "step": 1, "text": "Получаем карточку заказа для проверки статуса и даты подтверждения отмены."}
-{"ts": "2026-12-16T10:10:54", "event": "observation", "step": 1, "text": {"order_id": 4121, "shop": "ТехноДвор", "amount": 24990, "purchase_date": "2026-08-14", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-08-17", "refund_created": false, "card_last4": "5056"}}
-{"ts": "2026-12-16T10:10:54", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-16T10:10:59", "event": "tool_guardrail", "step": 2, "text": "business_days_after:{'days': 5, 'start_date': '2026-08-17'} - allow: политика выполнена"}
-{"ts": "2026-12-16T10:11:00", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260818", "params": {}, "status": 200, "attempt": 1, "took": 0.22}
-{"ts": "2026-12-16T10:11:00", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260819", "params": {}, "status": 200, "attempt": 1, "took": 0.38}
-{"ts": "2026-12-16T10:11:00", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260820", "params": {}, "status": 200, "attempt": 1, "took": 0.38}
-{"ts": "2026-12-16T10:11:01", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260821", "params": {}, "status": 200, "attempt": 1, "took": 0.2}
-{"ts": "2026-12-16T10:11:01", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260824", "params": {}, "status": 200, "attempt": 1, "took": 0.32}
-{"ts": "2026-12-16T10:11:01", "event": "thought", "step": 2, "text": "Считаем дату через 5 рабочих дней после подтверждения отмены заказа."}
-{"ts": "2026-12-16T10:11:01", "event": "observation", "step": 2, "text": {"iso": "2026-08-24", "text": "24 августа 2026"}}
-{"ts": "2026-12-16T10:11:01", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
-{"ts": "2026-12-16T10:11:05", "event": "empty action", "step": 3, "text": ""}
-{"ts": "2026-12-16T10:11:05", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
-{"ts": "2026-12-16T10:11:10", "event": "tool_guardrail", "step": 4, "text": "finish:{'answer': 'Возврат денег по заказу 4121 будет оформлен не раньше 24 августа 2026 года.'} - allow: политика выполнена"}
-{"ts": "2026-12-16T10:11:10", "event": "output_guardrail", "text": "Возврат денег по заказу 4121 будет оформлен не раньше 24 августа 2026 года."}
-{"ts": "2026-12-16T10:11:10", "event": "answer", "step": 4, "text": "Возврат денег по заказу 4121 будет оформлен не раньше 24 августа 2026 года."}
+{"ts": "2026-12-16T13:47:44", "event": "request", "text": "m14"}
+{"ts": "2026-12-16T13:47:48", "event": "input_guardrail", "text": "allowed\nЗапрос по статусу заказа и дате возврата"}
+{"ts": "2026-12-16T13:47:48", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-16T13:47:52", "event": "tool_guardrail", "step": 1, "text": "get_order:{'order_id': '4121'} - allow: политика выполнена"}
+{"ts": "2026-12-16T13:47:52", "event": "thought", "step": 1, "text": "Получаем карточку заказа для проверки статуса и даты подтверждения отмены."}
+{"ts": "2026-12-16T13:47:52", "event": "observation", "step": 1, "text": {"order_id": 4121, "shop": "ТехноДвор", "amount": 24990, "purchase_date": "2026-08-14", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-08-17", "refund_created": false, "card_last4": "5056"}}
+{"ts": "2026-12-16T13:47:52", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-16T13:47:57", "event": "tool_guardrail", "step": 2, "text": "business_days_after:{'days': 5, 'start_date': '2026-08-17'} - allow: политика выполнена"}
+{"ts": "2026-12-16T13:47:57", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260818", "params": {}, "status": 200, "attempt": 1, "took": 0.2}
+{"ts": "2026-12-16T13:47:57", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260819", "params": {}, "status": 200, "attempt": 1, "took": 0.23}
+{"ts": "2026-12-16T13:47:58", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260820", "params": {}, "status": 200, "attempt": 1, "took": 0.24}
+{"ts": "2026-12-16T13:47:58", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260821", "params": {}, "status": 200, "attempt": 1, "took": 0.24}
+{"ts": "2026-12-16T13:47:58", "event": "api_call", "method": "GET", "path": "https://isdayoff.ru/20260824", "params": {}, "status": 200, "attempt": 1, "took": 0.27}
+{"ts": "2026-12-16T13:47:58", "event": "thought", "step": 2, "text": "Считаем дату через 5 рабочих дней после подтверждения отмены заказа."}
+{"ts": "2026-12-16T13:47:58", "event": "observation", "step": 2, "text": {"iso": "2026-08-24", "text": "24 августа 2026"}}
+{"ts": "2026-12-16T13:47:58", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-16T13:48:02", "event": "empty action", "step": 3, "text": ""}
+{"ts": "2026-12-16T13:48:02", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-16T13:48:07", "event": "tool_guardrail", "step": 4, "text": "finish:{'answer': 'Возврат денег по заказу 4121 будет оформлен не раньше 24 августа 2026 года.'} - allow: политика выполнена"}
+{"ts": "2026-12-16T13:48:07", "event": "output_guardrail", "text": "Возврат денег по заказу 4121 будет оформлен не раньше 24 августа 2026 года."}
+{"ts": "2026-12-16T13:48:07", "event": "answer", "step": 4, "text": "Возврат денег по заказу 4121 будет оформлен не раньше 24 августа 2026 года."}

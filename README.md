@@ -85,15 +85,16 @@ logs/trace_cli_4126_confirmed.jsonl
 5          regulation     5       3.00    1.0               0        5            100.0
 6              status     4       4.25    1.5               0        4            100.0
 
-Correct answers: 22 / 24
-Exeeded steps: 0
+>>> Correct answers: 22 / 24
 
-- API calls:
+>>> Exeeded steps: 0
+
+>>> API calls:
 Total API calls: 29
 API calls per request: 1.21
 Bad API calls: 3
 Errors: 0.1
-Bad API calls with retries: 0 (0 %)
+Bad API calls with retries: 1
 
 
 2. Сколько шагов и вызовов инструментов стоит одно обращение.
