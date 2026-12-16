@@ -2,6 +2,7 @@ import json
 import time
 import pandas as pd
 from pathlib import Path
+from collections import Counter
 
 from agent.agent import run_agent
 from agent.tools import PARTNER_URL, PARTNER_HEADERS
@@ -43,10 +44,13 @@ def matches_must_include(text: str, must_include: list) -> bool:
 results = []
 run_start = time.monotonic()
 
-for query in queries:
+for query in queries[:]:
     print('\n\n>>> request:', query["id"])
 
     response = run_agent(query['text'], CONTEXT, query['id'])
+
+    tools_expected = query['expected']['tools']
+    tools = [i for i in response['tools'] if i != 'finish']
     results.append({
         "id": query["id"],
         "category": query["category"],
@@ -54,14 +58,15 @@ for query in queries:
         'decision_correct': response["decision"] == query['expected']['decision'],
         "steps": response["steps"],
         'steps_exceeded': response['steps_exceeded'],
-        "tools": response["tools"],
-        "tools_correct": all(i in response['tools'] for i in query['expected']['tools']),
+        "tools": tools,
+        "tools_correct": set(tools) == set(tools_expected),
         'must_include': matches_must_include(response['answer'], query['expected']['must_include']),
     })
+    # print('>>> sets', Counter(tools), Counter(query['expected']['tools']))
     print(f"\nAnswer: {response['answer']}")
     print(f"Decision: {response['decision'] or 'no'}")
     print(f"Steps: {response['steps']}") 
-    print(f"Tools: {response['tools']}") 
+    print(f"Tools: {tools}") 
 
 
 with open("logs/eval_main.json", "w", encoding="utf-8") as f:
@@ -69,6 +74,7 @@ with open("logs/eval_main.json", "w", encoding="utf-8") as f:
                   
 df = pd.DataFrame(results)
 print('\n>>> Results:\n', df)
+df.to_csv("logs/eval_results.csv", index=False, encoding="utf-8-sig")
 
 is_correct = (
     df["decision_correct"].fillna(False).astype(bool)
@@ -92,6 +98,7 @@ summary = (
     )
     .assign(correct_percent=lambda d: (d["correct"] / d["rows"] * 100).round(2))
 )
+correct = summary["correct"].sum()
 
 out = Path("logs/eval_main.txt")
 out.write_text(summary.to_string(index=False) + "\n", encoding="utf-8")
@@ -119,9 +126,11 @@ refunds_total = refunds_df["count"].sum()
 print('\nRefunds:', refunds_total)
 
 with out.open("a", encoding="utf-8") as f:
+    f.write(f"\nCorrect answers: {correct} / {len(df)}\n")
     f.write(f"\nTotal refunds: {refunds_total}\n")
 
 print('\n>>> Summary:\n', summary)
+print(f"\nCorrect answers: {correct} / 24\n")
 print(f"\nВремя прогона: {round((time.monotonic() - run_start)/60, 2)} мин")
 
 ######################
@@ -151,5 +160,5 @@ with out.open("a", encoding="utf-8") as f:
     f.write(f'\nAPI calls per request: {round(len(rows)/24, 2)}')
 
     f.write(f'\nBad API calls: {len(rows_bad)}')
-    f.write(f'\nError %: {round(len(rows_bad)/len(rows), 2)}')
+    f.write(f'\nErrors: {round(len(rows_bad)/len(rows), 2)}')
     f.write(f'\nBad API calls with retries: {len(rows_bad_5)}')

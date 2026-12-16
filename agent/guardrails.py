@@ -194,4 +194,5 @@ def check_output(text: str) -> str:
         '[REDACTED_PHONE]',
         text,
     )
+    journal.trace("output_guardrail", text=text)
     return text

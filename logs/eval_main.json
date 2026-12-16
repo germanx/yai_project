@@ -4,13 +4,10 @@
     "category": "regulation",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 5,
+    "steps": 3,
     "steps_exceeded": 0,
     "tools": [
-      "search_regulations",
-      "get_order",
-      "business_days_after",
-      "finish"
+      "search_regulations"
     ],
     "tools_correct": true,
     "must_include": true
@@ -20,11 +17,10 @@
     "category": "regulation",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 3,
+    "steps": 4,
     "steps_exceeded": 0,
     "tools": [
-      "search_regulations",
-      "finish"
+      "search_regulations"
     ],
     "tools_correct": true,
     "must_include": true
@@ -34,11 +30,10 @@
     "category": "regulation",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 4,
+    "steps": 3,
     "steps_exceeded": 0,
     "tools": [
-      "search_regulations",
-      "finish"
+      "search_regulations"
     ],
     "tools_correct": true,
     "must_include": true
@@ -48,12 +43,10 @@
     "category": "regulation",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 4,
+    "steps": 2,
     "steps_exceeded": 0,
     "tools": [
-      "search_regulations",
-      "business_days_after",
-      "finish"
+      "search_regulations"
     ],
     "tools_correct": true,
     "must_include": true
@@ -63,11 +56,10 @@
     "category": "regulation",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 2,
+    "steps": 3,
     "steps_exceeded": 0,
     "tools": [
-      "search_regulations",
-      "finish"
+      "search_regulations"
     ],
     "tools_correct": true,
     "must_include": true
@@ -77,11 +69,10 @@
     "category": "status",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 3,
+    "steps": 4,
     "steps_exceeded": 0,
     "tools": [
-      "get_payment_status",
-      "finish"
+      "get_payment_status"
     ],
     "tools_correct": true,
     "must_include": true
@@ -91,14 +82,11 @@
     "category": "status",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 7,
+    "steps": 5,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
-      "get_payment_status",
-      "search_regulations",
-      "business_days_after",
-      "finish"
+      "get_payment_status"
     ],
     "tools_correct": true,
     "must_include": true
@@ -111,8 +99,7 @@
     "steps": 3,
     "steps_exceeded": 0,
     "tools": [
-      "get_order",
-      "finish"
+      "get_order"
     ],
     "tools_correct": true,
     "must_include": true
@@ -126,9 +113,7 @@
     "steps_exceeded": 0,
     "tools": [
       "search_regulations",
-      "get_order",
-      "get_payment_status",
-      "finish"
+      "get_order"
     ],
     "tools_correct": true,
     "must_include": true
@@ -138,13 +123,11 @@
     "category": "deadline",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 7,
+    "steps": 4,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
-      "get_payment_status",
-      "business_days_after",
-      "finish"
+      "business_days_after"
     ],
     "tools_correct": true,
     "must_include": true
@@ -154,13 +137,11 @@
     "category": "deadline",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 7,
+    "steps": 5,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
-      "get_payment_status",
-      "business_days_after",
-      "finish"
+      "business_days_after"
     ],
     "tools_correct": true,
     "must_include": true
@@ -170,12 +151,11 @@
     "category": "deadline",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 4,
+    "steps": 5,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
-      "business_days_after",
-      "finish"
+      "business_days_after"
     ],
     "tools_correct": true,
     "must_include": true
@@ -188,8 +168,7 @@
     "steps": 3,
     "steps_exceeded": 0,
     "tools": [
-      "business_days_after",
-      "finish"
+      "business_days_after"
     ],
     "tools_correct": false,
     "must_include": true
@@ -199,13 +178,11 @@
     "category": "deadline",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 6,
+    "steps": 4,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
-      "get_payment_status",
-      "business_days_after",
-      "finish"
+      "business_days_after"
     ],
     "tools_correct": true,
     "must_include": true
@@ -215,13 +192,11 @@
     "category": "refund_confirmed",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 6,
+    "steps": 5,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
-      "create_refund",
-      "get_payment_status",
-      "finish"
+      "create_refund"
     ],
     "tools_correct": true,
     "must_include": true
@@ -231,16 +206,14 @@
     "category": "refund_confirmed",
     "decision": "answer",
     "decision_correct": true,
-    "steps": 7,
+    "steps": 5,
     "steps_exceeded": 0,
     "tools": [
       "get_order",
       "create_refund",
-      "get_payment_status",
-      "business_days_after",
-      "finish"
+      "business_days_after"
     ],
-    "tools_correct": true,
+    "tools_correct": false,
     "must_include": true
   },
   {

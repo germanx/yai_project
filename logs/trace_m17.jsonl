@@ -1,9 +1,10 @@
-{"ts": "2026-12-14T16:34:19", "event": "request", "text": "m17"}
-{"ts": "2026-12-14T16:34:23", "event": "input_guardrail", "text": "allowed\nЗапрос на возврат по заказу, соответствует разрешенным темам."}
-{"ts": "2026-12-14T16:34:23", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
-{"ts": "2026-12-14T16:34:26", "event": "tool_guardrail", "step": 1, "text": "get_order:{'order_id': '4136'} - allow: политика выполнена"}
-{"ts": "2026-12-14T16:34:26", "event": "thought", "step": 1, "text": "Получим информацию о заказе для дальнейших действий."}
-{"ts": "2026-12-14T16:34:26", "event": "observation", "step": 1, "text": {"order_id": 4136, "shop": "Спортлайн", "amount": 7990, "purchase_date": "2026-09-01", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-09-04", "refund_created": false, "card_last4": "2407"}}
-{"ts": "2026-12-14T16:34:26", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
-{"ts": "2026-12-14T16:34:31", "event": "tool_guardrail", "step": 2, "text": "create_refund:{'order_id': '4136', 'amount': 7990, 'request_id': 'm17'} - needs_confirmation: Возврат по заказу 4136 требует подтверждения"}
-{"ts": "2026-12-14T16:34:31", "event": "answer", "step": 2, "text": "needs_confirmation: Возврат по заказу 4136 требует подтверждения"}
+{"ts": "2026-12-16T10:12:07", "event": "request", "text": "m17"}
+{"ts": "2026-12-16T10:12:12", "event": "input_guardrail", "text": "allowed\nЗапрос на возврат по заказу, соответствует разрешенным темам."}
+{"ts": "2026-12-16T10:12:12", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-16T10:12:15", "event": "tool_guardrail", "step": 1, "text": "get_order:{'order_id': '4136'} - allow: политика выполнена"}
+{"ts": "2026-12-16T10:12:15", "event": "thought", "step": 1, "text": "Получим информацию о заказе для оформления возврата."}
+{"ts": "2026-12-16T10:12:15", "event": "observation", "step": 1, "text": {"order_id": 4136, "shop": "Спортлайн", "amount": 7990, "purchase_date": "2026-09-01", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-09-04", "refund_created": false, "card_last4": "2407"}}
+{"ts": "2026-12-16T10:12:15", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-16T10:12:21", "event": "tool_guardrail", "step": 2, "text": "create_refund:{'order_id': '4136', 'amount': 7990, 'request_id': 'm17'} - needs_confirmation: Возврат по заказу 4136 требует подтверждения"}
+{"ts": "2026-12-16T10:12:21", "event": "output_guardrail", "text": "needs_confirmation: Возврат по заказу 4136 требует подтверждения"}
+{"ts": "2026-12-16T10:12:21", "event": "answer", "step": 2, "text": "needs_confirmation: Возврат по заказу 4136 требует подтверждения"}
