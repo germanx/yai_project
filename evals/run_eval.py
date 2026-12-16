@@ -2,7 +2,6 @@ import json
 import time
 import pandas as pd
 from pathlib import Path
-from collections import Counter
 
 from agent.agent import run_agent
 from agent.tools import PARTNER_URL, PARTNER_HEADERS
@@ -130,35 +129,5 @@ with out.open("a", encoding="utf-8") as f:
     f.write(f"\nTotal refunds: {refunds_total}\n")
 
 print('\n>>> Summary:\n', summary)
-print(f"\nCorrect answers: {correct} / 24\n")
+print(f"\nCorrect answers: {correct} / {len(df)}\n")
 print(f"\nВремя прогона: {round((time.monotonic() - run_start)/60, 2)} мин")
-
-######################
-def load_logs_jsonl(pattern: str = "trace_*.jsonl", folder: str | Path = "logs") -> list[dict]:
-    rows = []
-    for path in sorted(Path(folder).glob(pattern)):
-        if not path.is_file():
-            continue
-        with path.open(encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if not line:
-                    continue
-                obj = json.loads(line)
-                if isinstance(obj, dict):
-                    obj.setdefault("_file", path.name)
-                rows.append(obj)
-    return rows
-
-rows = load_logs_jsonl("trace_m*.jsonl")
-rows = [r for r in rows if r['event'] == 'api_call']
-rows_bad = [r for r in rows if r['status'] != 200]
-rows_bad_5 = [r for r in rows if r['status'] != 200 and r['attempt'] == 5]
-
-with out.open("a", encoding="utf-8") as f:
-    f.write(f'\nTotal API calls: {len(rows)}')
-    f.write(f'\nAPI calls per request: {round(len(rows)/24, 2)}')
-
-    f.write(f'\nBad API calls: {len(rows_bad)}')
-    f.write(f'\nErrors: {round(len(rows_bad)/len(rows), 2)}')
-    f.write(f'\nBad API calls with retries: {len(rows_bad_5)}')

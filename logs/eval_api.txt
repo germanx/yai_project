@@ -1,0 +1,6 @@
+
+Total API calls: 29
+API calls per request: 1.21
+Bad API calls: 3
+Errors: 0.1
+Bad API calls with retries: 1

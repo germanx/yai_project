@@ -86,6 +86,7 @@ logs/trace_cli_4126_confirmed.jsonl
 6              status     4       4.25    1.5               0        4            100.0
 
 Correct answers: 22 / 24
+Exeeded steps: 0
 
 - API calls:
 Total API calls: 29
